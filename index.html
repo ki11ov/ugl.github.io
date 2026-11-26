@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
-<head>
+<html lang="ru"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>УГЛ — Университет Глазами Луки</title>
@@ -105,13 +104,13 @@ footer{border-top:1px solid var(--line); padding:26px 4vw; text-align:center; fo
     <div class="logo-name">УГЛ <em>// УНИВЕР ГЛАЗАМИ ЛУКИ</em></div>
   </div>
   <nav>
-    <a href="#" data-nav="home" class="on">Главная</a>
-    <a href="#" data-nav="season">1 сезон</a>
-    <a href="#" data-nav="admin-login">Админ</a>
+    <a href="#" data-nav="home" class="">Главная</a>
+    <a href="#" data-nav="season" class="">1 сезон</a>
+    <a href="#" data-nav="admin-login" class="">Админ</a>
   </nav>
   <div class="hdr-btns">
-    <div class="user-chip" id="userChip"><span id="userName"></span><span class="role-badge" id="userRole"></span></div>
-    <button class="btn-lime" id="regBtn" onclick="goAuth('reg')">Регистрация</button>
+    <div class="user-chip" id="userChip" style="display: none;"><span id="userName">KI11Ov</span><span class="role-badge" id="userRole">читатель</span></div>
+    <button class="btn-lime" id="regBtn" onclick="goAuth('reg')" style="display: inline-block;">Регистрация</button>
     <button class="btn-ghost" id="authBtn" onclick="if(user()){doLogout()}else{goAuth('login')}">Войти</button>
   </div>
 </header>
@@ -136,9 +135,9 @@ footer{border-top:1px solid var(--line); padding:26px 4vw; text-align:center; fo
       <div class="status-head"><span>ugl://status</span><span>LIVE_01</span></div>
       <div class="status-body">
         <div class="status-row"><span class="dot"></span>СЕЗОН 1: <b>АКТИВЕН</b></div>
-        <div class="status-row">СЕРИЙ ОПУБЛИКОВАНО: <b id="stPublished">—</b></div>
-        <div class="status-row">ЧИТАТЕЛЕЙ: <b id="stReaders">—</b></div>
-        <div class="status-row">ПОСЛЕДНЯЯ СЕРИЯ: <b id="stLast">—</b></div>
+        <div class="status-row">СЕРИЙ ОПУБЛИКОВАНО: <b id="stPublished">2 ИЗ 4</b></div>
+        <div class="status-row">ЧИТАТЕЛЕЙ: <b id="stReaders">1</b></div>
+        <div class="status-row">ПОСЛЕДНЯЯ СЕРИЯ: <b id="stLast">СЕРИЯ 2</b></div>
       </div>
       <div class="status-row" style="margin:0 20px 14px;">ТЕЛЕГРАМ: <b><a href="tg://resolve?domain=shglluka" class="tg-link">АКТИВЕН ↗</a></b></div>
       <div class="status-foot">[ НАЧАТЬ ЧТЕНИЕ ] // ЗАХОДИ В СЕРИЮ</div>
@@ -148,8 +147,8 @@ footer{border-top:1px solid var(--line); padding:26px 4vw; text-align:center; fo
   <div class="sec">
     <div class="sec-head"><h2>Цитата из серий</h2><span class="tag-muted">// рандом</span></div>
     <div class="quote-box">
-      <div class="quote-text" id="quoteText"></div>
-      <div class="quote-who" id="quoteWho"></div>
+      <div class="quote-text" id="quoteText">«это снова началось?»</div>
+      <div class="quote-who" id="quoteWho">— Лука, глядя в окно</div>
       <button class="btn-ghost" style="margin-top:18px; padding:8px 16px;" onclick="showQuote()">Другая цитата</button>
     </div>
   </div>
@@ -178,7 +177,7 @@ footer{border-top:1px solid var(--line); padding:26px 4vw; text-align:center; fo
   <div class="sec">
     <div class="sec-head"><h2>Универс · 1 сезон</h2><span class="tag-muted">// все серии</span></div>
     <p style="color:var(--muted); margin-bottom:8px;">Нажми на серию, чтобы читать.</p>
-    <div class="grid" id="seriesGrid"></div>
+    <div class="grid" id="seriesGrid"><div class="card"><span class="tag">сезон 1 · серия 1</span><h3>НАКАЧАЛИ ДЕВОЧЕК 😳 НЕОЖИДАННОЕ ВОЗВРАЩЕНИЕ 🫥 СМЕНИЛ СТИЛЬ 😦 ГЛАЗАМИ ЛУКИ 🤑</h3><p>Первый день в универе: драка Алины и Лизы, возвращение Романова и странные сообщения от незнакомца.</p><button class="btn-lime" style="align-self:flex-start;" onclick="openSeries(1)">Читать серию</button></div><div class="card"><span class="tag">сезон 1 · серия 2</span><h3>УНИВЕР, 1 СЕЗОН, 2 СЕРИЯ 🫪 УГРОЖАЮТ 😘 ПОСАДИЛИ ЗА ПОЖАР ☠️ СТАЛА МАЧЕХОЙ В 18 💔 ГЛАЗАМИ ЛУКИ 😭</h3><p></p><button class="btn-lime" style="align-self:flex-start;" onclick="openSeries(2)">Читать серию</button></div><div class="card"><span class="tag">сезон 1 · серия 3</span><h3>Название уточняется</h3><p>Серия готовится к публикации. Следите за обновлениями.</p><span class="soon">скоро</span></div><div class="card"><span class="tag">сезон 1 · серия 4</span><h3>Название уточняется</h3><p>Серия готовится к публикации. Следите за обновлениями.</p><span class="soon">скоро</span></div></div>
   </div>
 </section>
 
@@ -209,16 +208,16 @@ footer{border-top:1px solid var(--line); padding:26px 4vw; text-align:center; fo
 <!-- АДМИНКА -->
 <section id="page-admin" class="page">
   <div class="sec">
-    <div class="sec-head"><h2>Админ-панель</h2><span class="tag" id="adminRoleTag"></span></div>
+    <div class="sec-head"><h2>Админ-панель</h2><span class="tag" id="adminRoleTag">// роль: Разработчик</span></div>
     <div class="tabs">
-      <button class="tab-btn on" onclick="adminTab('series',this)">Серии</button>
+      <button class="tab-btn" onclick="adminTab('series',this)">Серии</button>
       <button class="tab-btn" onclick="adminTab('users',this)">Пользователи</button>
-      <button class="tab-btn" onclick="adminTab('code',this)">Код сайта</button>
-      <button class="tab-btn" id="tabRoles" style="display:none;" onclick="adminTab('roles',this)">Роли и пароли</button>
+      <button class="tab-btn on" onclick="adminTab('code',this)">Код сайта</button>
+      <button class="tab-btn" id="tabRoles" style="display: inline-block;" onclick="adminTab('roles',this)">Роли и пароли</button>
       <button class="tab-btn" onclick="adminLogout()">Выйти из панели</button>
     </div>
 
-    <div id="pane-series" class="tab-pane on">
+    <div id="pane-series" class="tab-pane">
       <div class="panel">
         <div class="tag">редактор серий</div>
         <div class="two">
@@ -239,12 +238,12 @@ footer{border-top:1px solid var(--line); padding:26px 4vw; text-align:center; fo
     <div id="pane-users" class="tab-pane">
       <div class="panel">
         <div class="tag">читатели</div>
-        <table><thead><tr><th>Логин</th><th>Роль</th><th>Лайков</th></tr></thead><tbody id="usersBody"></tbody></table>
+        <table><thead><tr><th>Логин</th><th>Роль</th><th>Лайков</th></tr></thead><tbody id="usersBody"><tr><td>KI11Ov</td><td><span class="role-badge">читатель</span></td><td>0</td></tr></tbody></table>
         <p class="tag-muted" style="margin-top:14px;">Пароли и данные хранятся локально в этом браузере.</p>
       </div>
     </div>
 
-    <div id="pane-code" class="tab-pane">
+    <div id="pane-code" class="tab-pane on">
       <div class="panel">
         <div class="tag">исходный код сайта</div>
         <p style="color:var(--muted); font-size:14px; margin-top:10px;">Правь код вручную (осторожно) или просто скачай актуальную версию — все изменения из панели уже вшиты в неё.</p>
@@ -270,7 +269,7 @@ footer{border-top:1px solid var(--line); padding:26px 4vw; text-align:center; fo
 
 </main>
 
-<div class="msg" id="msg"></div>
+<div class="msg" id="msg" style="display: none;">Серия 2 загружена в редактор</div>
 <footer>УГЛ — УНИВЕРСИТЕТ ГЛАЗАМИ ЛУКИ · ФАНФИК · СЕЗОН 1 · «НЕКОТОРЫХ ВОЗВРАЩЕНИЙ ЛУЧШЕ НЕ ЖДАТЬ» · СБОРКА 5 · СЕРИИ 1–4</footer>
 <div class="footer-tg"><a href="tg://resolve?domain=shglluka" class="tg-link">t.me/shglluka</a></div>
 
@@ -454,5 +453,6 @@ function downloadSite(){
 }
 init();
 </script>
-</body>
-</html>
+
+
+</body></html>
