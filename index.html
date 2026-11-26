@@ -1,742 +1,449 @@
-<!DOCTYPE html>\n<html lang="ru"><head>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>УГЛ — Университет Глазами Луки</title>
 <style>
-:root{--bg:#0d0d0f;--panel:#141417;--card:#17171b;--line:#26262b;--lime:#a8e34d;--lime-dim:#7ba836;--txt:#e8e8e2;--muted:#8b8b85;--mono:'Courier New',ui-monospace,monospace}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,'Segoe UI',Arial,sans-serif}
-a{color:var(--lime)}
-header{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;border-bottom:1px solid var(--line);background:#0a0a0c;position:sticky;top:0;z-index:50}
-.brand{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-weight:700;letter-spacing:1px}
-.logo{width:34px;height:34px;background:var(--lime);color:#111;display:flex;align-items:center;justify-content:center;font-weight:800;border-radius:6px;font-size:18px}
-nav{display:flex;gap:26px}
-nav a{font-family:var(--mono);font-size:13px;letter-spacing:2px;color:var(--muted);text-decoration:none;cursor:pointer}
-nav a.active,nav a:hover{color:var(--lime)}
-.hbtns{display:flex;gap:10px}
-.btn{font-family:var(--mono);font-size:13px;letter-spacing:1px;padding:9px 16px;border-radius:4px;border:1px solid var(--line);background:transparent;color:var(--txt);cursor:pointer;transition:.15s}
-.btn:hover{border-color:var(--lime);color:var(--lime)}
-.btn.lime{background:var(--lime);color:#111;border-color:var(--lime);font-weight:700}
-.btn.lime:hover{background:#b9ef62;color:#111}
-main{max-width:1150px;margin:0 auto;padding:40px 28px}
-.page{display:none}.page.active{display:block}
-.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:start}
-.kicker{font-family:var(--mono);font-size:12px;letter-spacing:3px;color:var(--lime-dim);margin-bottom:14px}
-h1.big{font-size:56px;line-height:1.05;margin:0 0 18px;font-weight:800}
-h1.big span{color:var(--lime)}
-.sub{color:var(--muted);max-width:520px;line-height:1.6}
-.tagline{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:26px}
-.bactions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-.plaque{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px;font-family:var(--mono);font-size:13px}
-.plaque .ph{display:flex;justify-content:space-between;color:var(--muted);border-bottom:1px dashed var(--line);padding-bottom:10px;margin-bottom:14px}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lime);margin-right:8px;animation:blink 1.4s infinite}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
-.plaque .row{margin:9px 0;color:var(--muted)}
-.plaque .row b{color:var(--txt)}
-.plaque .go{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);color:var(--lime)}
-.qbox{margin-top:56px;border-left:3px solid var(--lime);padding:6px 0 6px 22px}
-.qbox .qk{font-family:var(--mono);font-size:12px;color:var(--lime-dim);letter-spacing:2px;margin-bottom:10px}
-.qbox .qt{font-size:22px;font-weight:600;min-height:56px}
-.qbox .qw{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:10px}
-.auth{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:70px;padding-top:36px;border-top:1px solid var(--line)}
-.auth h3{font-family:var(--mono);font-size:14px;letter-spacing:2px;color:var(--lime)}
-input,textarea,select{width:100%;background:#101014;border:1px solid var(--line);color:var(--txt);padding:11px 12px;border-radius:4px;margin:6px 0 14px;font-size:14px}
-input:focus,textarea:focus{outline:none;border-color:var(--lime)}
-.note{font-size:12px;color:var(--muted);font-family:var(--mono)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px;margin-top:26px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px;transition:.15s}
-.card:hover{border-color:var(--lime-dim);transform:translateY(-3px)}
-.card .ck{font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--lime-dim)}
-.card h3{margin:10px 0;font-size:17px}
-.card p{color:var(--muted);font-size:13px;line-height:1.55;min-height:40px}
-.badge{display:inline-block;font-family:var(--mono);font-size:11px;padding:3px 9px;border:1px solid var(--line);border-radius:3px;color:var(--muted)}
-.badge.live{color:var(--lime);border-color:var(--lime-dim)}
-h2.sec{font-size:34px;margin:0 0 6px}
-.ksub{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:2px}
-.back{font-family:var(--mono);font-size:12px;color:var(--muted);cursor:pointer;margin-bottom:20px}
-.back:hover{color:var(--lime)}
-.reader h1{font-size:28px;line-height:1.3}
-.rtext{white-space:pre-wrap;line-height:1.85;font-size:15.5px;color:#d6d6cf;max-width:820px}
-.like{margin-top:26px}
-.like.on{background:var(--lime);color:#111;border-color:var(--lime);font-weight:700}
-.adminbox{max-width:480px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:28px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
-.tab{font-family:var(--mono);font-size:12px;letter-spacing:1px;padding:8px 14px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--muted);cursor:pointer}
-.tab.active{background:var(--lime);color:#111;border-color:var(--lime);font-weight:700}
-.pane{display:none}.pane.active{display:block}
-textarea.ed{min-height:260px;font-family:var(--mono);font-size:13px;line-height:1.6}
-.codeta{min-height:340px;font-family:var(--mono);font-size:12px;background:#0b0b0d;color:#9fdf5f}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;font-family:var(--mono)}
-th{color:var(--lime-dim);font-size:11px;letter-spacing:1px}
-footer{margin-top:80px;padding:26px 28px;border-top:1px solid var(--line);text-align:center;font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:1px}
-footer a{color:var(--lime);text-decoration:none}
-.userchip{font-family:var(--mono);font-size:12px;color:var(--lime);border:1px solid var(--lime-dim);padding:6px 12px;border-radius:4px;cursor:pointer}
-@media(max-width:900px){.hero{grid-template-columns:1fr}.auth{grid-template-columns:1fr}h1.big{font-size:38px}}
+:root{
+  --bg:#0a0d09; --panel:#0f130d; --panel2:#121711; --line:#1e2a18;
+  --lime:#a8ff3e; --lime2:#8fe62c; --text:#e9f2e2; --muted:#8fa083;
+  --dark:#060806;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{background:var(--bg); color:var(--text); font-family:'Segoe UI',Arial,sans-serif; line-height:1.6;}
+a{color:var(--lime); text-decoration:none;}
+.mono{font-family:'Courier New',monospace;}
+.tag{font-family:'Courier New',monospace; font-size:12px; letter-spacing:2px; text-transform:uppercase; color:var(--lime);}
+.tag-muted{font-family:'Courier New',monospace; font-size:12px; letter-spacing:2px; text-transform:uppercase; color:var(--muted);}
+button{cursor:pointer; border:none; font-weight:700; text-transform:uppercase; letter-spacing:1px; font-size:13px; padding:12px 22px; transition:.15s;}
+.btn-lime{background:var(--lime); color:#0a0d09;}
+.btn-lime:hover{background:var(--lime2);}
+.btn-ghost{background:transparent; color:var(--text); border:1px solid var(--line);}
+.btn-ghost:hover{border-color:var(--lime); color:var(--lime);}
+.btn:disabled{opacity:.4; cursor:default;}
+header{position:sticky; top:0; z-index:50; background:rgba(6,8,6,.95); border-bottom:1px solid var(--line); padding:14px 4vw; display:flex; align-items:center; justify-content:space-between; gap:16px;}
+.logo{display:flex; align-items:center; gap:12px;}
+.logo-sq{width:36px; height:36px; background:var(--lime); color:#0a0d09; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:20px; border-radius:4px;}
+.logo-name{font-weight:900; letter-spacing:1px; font-size:16px;}
+.logo-name em{color:var(--lime); font-style:normal;}
+nav{display:flex; gap:26px;}
+nav a{font-family:'Courier New',monospace; font-size:13px; letter-spacing:2px; text-transform:uppercase; color:var(--text); padding-bottom:4px; border-bottom:2px solid transparent;}
+nav a:hover, nav a.on{color:var(--lime); border-color:var(--lime);}
+.hdr-btns{display:flex; gap:10px;}
+.user-chip{display:none; align-items:center; gap:10px; background:var(--panel); border:1px solid var(--line); padding:6px 14px; border-radius:4px; font-family:'Courier New',monospace; font-size:13px;}
+.role-badge{background:var(--lime); color:#0a0d09; font-size:11px; font-weight:700; padding:2px 8px; border-radius:3px; text-transform:uppercase; letter-spacing:1px;}
+main{max-width:1180px; margin:0 auto; padding:0 4vw 60px;}
+.page{display:none; animation:fade .3s;}
+.page.on{display:block;}
+@keyframes fade{from{opacity:0; transform:translateY(8px);}to{opacity:1; transform:none;}}
+/* HERO */
+.hero{display:grid; grid-template-columns:1.2fr .8fr; gap:48px; padding:70px 0 50px; align-items:center;}
+.hero h1{font-size:clamp(40px,6vw,72px); line-height:1.05; font-weight:900; letter-spacing:-1px;}
+.hero h1 .lime{color:var(--lime);}
+.hero p{color:var(--muted); margin:22px 0 30px; max-width:520px;}
+.hero-btns{display:flex; gap:12px; flex-wrap:wrap;}
+.hero-note{font-family:'Courier New',monospace; font-size:12px; color:var(--muted); letter-spacing:1px; margin-top:26px;}
+/* STATUS CARD */
+.status-card{background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:0; overflow:hidden; transform:rotate(.4deg);}
+.status-head{display:flex; justify-content:space-between; padding:14px 20px; border-bottom:1px dashed var(--line); font-family:'Courier New',monospace; font-size:12px; letter-spacing:2px; color:var(--muted);}
+.status-body{padding:22px 20px; font-family:'Courier New',monospace;}
+.status-row{display:flex; gap:10px; align-items:center; margin-bottom:12px; font-size:14px; letter-spacing:1px;}
+.dot{width:9px; height:9px; border-radius:50%; background:var(--lime); box-shadow:0 0 10px var(--lime); animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+.status-row b{color:var(--lime);}
+.tg-link{color:var(--lime); text-decoration:none; border-bottom:1px dashed var(--lime); letter-spacing:1px;}
+.tg-link:hover{opacity:.7;}
+.footer-tg{ text-align:center; padding:14px 0 8px; font-family:'Courier New',monospace; font-size:13px; }
+.status-foot{padding:14px 20px 18px; border-top:1px dashed var(--line); font-family:'Courier New',monospace; font-size:12px; color:var(--lime); letter-spacing:1px;}
+/* SECTIONS */
+.sec{padding:44px 0;}
+.sec-head{display:flex; align-items:baseline; gap:14px; margin-bottom:26px;}
+.sec-head h2{font-size:26px; font-weight:900; text-transform:uppercase; letter-spacing:1px;}
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:18px;}
+.card{background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:22px; display:flex; flex-direction:column; gap:12px; transition:.15s;}
+.card:hover{border-color:var(--lime); transform:translateY(-3px);}
+.card h3{font-size:17px; line-height:1.35;}
+.card p{color:var(--muted); font-size:14px; flex:1;}
+.soon{align-self:flex-start; font-family:'Courier New',monospace; font-size:11px; letter-spacing:2px; color:var(--muted); border:1px solid var(--line); padding:4px 10px; border-radius:3px; text-transform:uppercase;}
+/* QUOTES */
+.quote-box{background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--lime); border-radius:8px; padding:26px 28px;}
+.quote-text{font-size:20px; font-weight:600; line-height:1.5;}
+.quote-who{font-family:'Courier New',monospace; font-size:13px; color:var(--muted); letter-spacing:2px; margin-top:12px; text-transform:uppercase;}
+/* FORMS */
+.panel{background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:26px;}
+label{display:block; font-family:'Courier New',monospace; font-size:12px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin:14px 0 6px;}
+input,textarea,select{width:100%; background:var(--panel2); border:1px solid var(--line); color:var(--text); padding:12px; border-radius:4px; font-size:14px; font-family:inherit;}
+input:focus,textarea:focus{outline:none; border-color:var(--lime);}
+textarea{resize:vertical;}
+.two{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+/* READER */
+.reader-title{font-size:clamp(24px,3.5vw,38px); font-weight:900; line-height:1.25; margin:20px 0 8px;}
+.reader-text{white-space:pre-wrap; line-height:1.9; color:var(--text); background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:34px; margin-top:18px;}
+.like-btn{margin-top:20px; background:var(--panel2); color:var(--text); border:1px solid var(--line);}
+.like-btn.on{background:var(--lime); color:#0a0d09; border-color:var(--lime);}
+/* ADMIN */
+.tabs{display:flex; gap:8px; flex-wrap:wrap; margin:22px 0;}
+.tab-btn{background:var(--panel); border:1px solid var(--line); color:var(--muted); padding:10px 18px;}
+.tab-btn.on{background:var(--lime); color:#0a0d09; border-color:var(--lime);}
+.tab-pane{display:none;}
+.tab-pane.on{display:block;}
+.code-editor{width:100%; height:380px; background:#060806; color:var(--lime); font-family:'Courier New',monospace; font-size:12px; border:1px solid var(--line); border-radius:6px; padding:14px;}
+table{width:100%; border-collapse:collapse; font-size:14px;}
+th{font-family:'Courier New',monospace; font-size:12px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); text-align:left; padding:10px; border-bottom:1px solid var(--line);}
+td{padding:10px; border-bottom:1px solid var(--line);}
+.msg{position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:var(--panel2); color:var(--lime); border:1px solid var(--lime); padding:12px 26px; border-radius:6px; font-family:'Courier New',monospace; font-size:13px; letter-spacing:1px; z-index:200; display:none;}
+footer{border-top:1px solid var(--line); padding:26px 4vw; text-align:center; font-family:'Courier New',monospace; font-size:12px; color:var(--muted); letter-spacing:1px;}
+@media(max-width:860px){.hero{grid-template-columns:1fr;} .two{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
+
 <header>
-  <div class="brand"><div class="logo">У</div><div>УГЛ // УНИВЕР ГЛАЗАМИ ЛУКИ</div></div>
+  <div class="logo">
+    <div class="logo-sq">У</div>
+    <div class="logo-name">УГЛ <em>// УНИВЕР ГЛАЗАМИ ЛУКИ</em></div>
+  </div>
   <nav>
-    <a id="nv-home" onclick="go('home')" class="">ГЛАВНАЯ</a>
-    <a id="nv-season" onclick="go('season')" class="">1 СЕЗОН</a>
-    <a id="nv-admin" onclick="go('admin-login')">АДМИН</a>
+    <a href="#" data-nav="home" class="on">Главная</a>
+    <a href="#" data-nav="season">1 сезон</a>
+    <a href="#" data-nav="admin-login">Админ</a>
   </nav>
-  <div class="hbtns">
-    <span class="userchip" id="userchip" style="display: inline-block;" onclick="logout()">👤 <span id="uname">KI11Ov</span> · выйти</span>
-    <button class="btn" id="btn-reg" onclick="goAuth('reg')" style="display: none;">Регистрация</button>
-    <button class="btn" id="btn-login" onclick="goAuth('login')" style="display: none;">Войти</button>
+  <div class="hdr-btns">
+    <div class="user-chip" id="userChip"><span id="userName"></span><span class="role-badge" id="userRole"></span></div>
+    <button class="btn-lime" id="regBtn" onclick="goAuth('reg')">Регистрация</button>
+    <button class="btn-ghost" id="authBtn" onclick="if(user()){doLogout()}else{goAuth('login')}">Войти</button>
   </div>
 </header>
+
 <main>
-  <!-- ГЛАВНАЯ -->
-  <section id="home" class="page">
-    <div class="hero">
-      <div>
-        <div class="kicker">фанфик · сезон 1 · текст активен</div>
-        <h1 class="big">УНИВЕР —<br><span>ГЛАЗАМИ ЛУКИ</span></h1>
-        <p class="sub">Фанфик от первого лица: универ, старые знакомые из школы, возвращения, которых никто не ждал, и новый стиль Луки. Уже четыре серии первого сезона.</p>
-        <div class="bactions">
-          <button class="btn lime" onclick="go('season')">СМОТРЕТЬ СЕРИИ ↗</button>
-          <button class="btn" onclick="openSeries(1)">ЧИТАТЬ СЕРИЮ 1</button>
-          <a href="tg://resolve?domain=shglluka"><button class="btn">TELEGRAM ↗</button></a>
-        </div>
-        <div class="tagline">// я — лука. снимайте, это правда.</div>
+
+<!-- ГЛАВНАЯ -->
+<section id="page-home" class="page on">
+  <div class="hero">
+    <div>
+      <div class="tag">фанфик · сезон 1 · текст активен</div>
+      <h1>УНИВЕР —<br><span class="lime">ГЛАЗАМИ ЛУКИ</span></h1>
+      <p>Фанфик от первого лица: универ, старые знакомые из школы, возвращения, которых никто не ждал, и новый стиль Луки. Читайте первый сезон — истории разворачиваются с первой серии.</p>
+      <div class="hero-btns">
+        <button class="btn-lime" onclick="go('season')">Смотреть серии ↗</button>
+        <button class="btn-ghost" onclick="openSeries(1)">Читать серию 1</button>
+        <button class="btn-ghost" onclick="window.open('tg://resolve?domain=shglluka')">Telegram ↗</button>
       </div>
-      <div class="plaque">
-        <div class="ph"><span>ugl://status</span><span>LIVE_01</span></div>
-        <div class="row"><span class="dot"></span>СЕЗОН 1: <b>АКТИВЕН</b></div>
-        <div class="row">СЕРИЙ ОПУБЛИКОВАНО: <b id="st-series">4</b></div>
-        <div class="row">ЧИТАТЕЛЕЙ: <b id="st-readers">2</b></div>
-        <div class="row">ПОСЛЕДНЯЯ СЕРИЯ: <b id="st-last">1×4</b></div>
-        <div class="row">ТЕЛЕГРАМ: <a href="tg://resolve?domain=shglluka"><b>АКТИВЕН ↗</b></a></div>
-        <div class="go" onclick="go('season')">[ НАЧАТЬ ЧТЕНИЕ ] // ЗАХОДИ В СЕРИЮ</div>
+      <div class="hero-note">// я — лука. снимайте, это правда.</div>
+    </div>
+    <div class="status-card">
+      <div class="status-head"><span>ugl://status</span><span>LIVE_01</span></div>
+      <div class="status-body">
+        <div class="status-row"><span class="dot"></span>СЕЗОН 1: <b>АКТИВЕН</b></div>
+        <div class="status-row">СЕРИЙ ОПУБЛИКОВАНО: <b id="stPublished">—</b></div>
+        <div class="status-row">ЧИТАТЕЛЕЙ: <b id="stReaders">—</b></div>
+        <div class="status-row">ПОСЛЕДНЯЯ СЕРИЯ: <b id="stLast">—</b></div>
+      </div>
+      <div class="status-row" style="margin:0 20px 14px;">ТЕЛЕГРАМ: <b><a href="tg://resolve?domain=shglluka" class="tg-link">АКТИВЕН ↗</a></b></div>
+      <div class="status-foot">[ НАЧАТЬ ЧТЕНИЕ ] // ЗАХОДИ В СЕРИЮ</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><h2>Цитата из серий</h2><span class="tag-muted">// рандом</span></div>
+    <div class="quote-box">
+      <div class="quote-text" id="quoteText"></div>
+      <div class="quote-who" id="quoteWho"></div>
+      <button class="btn-ghost" style="margin-top:18px; padding:8px 16px;" onclick="showQuote()">Другая цитата</button>
+    </div>
+  </div>
+
+  <div class="sec" id="authSec">
+    <div class="sec-head"><h2>Вход и регистрация</h2><span class="tag-muted">// аккаунт читателя</span></div>
+    <div class="two">
+      <div class="panel">
+        <div class="tag">регистрация</div>
+        <label>Логин</label><input id="regUser" placeholder="Придумай логин">
+        <label>Пароль</label><input id="regPass" type="password" placeholder="Придумай пароль">
+        <br><br><button class="btn-lime" onclick="doRegister()">Зарегистрироваться</button>
+      </div>
+      <div class="panel">
+        <div class="tag">вход</div>
+        <label>Логин</label><input id="logUser" placeholder="Твой логин">
+        <label>Пароль</label><input id="logPass" type="password" placeholder="Твой пароль">
+        <br><br><button class="btn-lime" onclick="doLogin()">Войти</button>
       </div>
     </div>
-    <div class="qbox">
-      <div class="qk">// случайная реплика</div>
-      <div class="qt" id="q-text">«СОЛЕВАЯ ДАВАЛКА!»</div>
-      <div class="qw" id="q-who">// Алина · серия 1</div>
-      <button class="btn" style="margin-top:12px" onclick="nextQuote()">Другая реплика</button>
+  </div>
+</section>
+
+<!-- СЕЗОН -->
+<section id="page-season" class="page">
+  <div class="sec">
+    <div class="sec-head"><h2>Универс · 1 сезон</h2><span class="tag-muted">// все серии</span></div>
+    <p style="color:var(--muted); margin-bottom:8px;">Нажми на серию, чтобы читать.</p>
+    <div class="grid" id="seriesGrid"></div>
+  </div>
+</section>
+
+<!-- ЧТЕНИЕ -->
+<section id="page-reader" class="page">
+  <button class="btn-ghost" style="margin:24px 0; padding:8px 16px;" onclick="go('season')">← К списку серий</button>
+  <div class="tag" id="readerTag">сезон 1 · серия 1</div>
+  <h1 class="reader-title" id="readerTitle"></h1>
+  <div class="reader-text" id="readerText"></div>
+  <button class="like-btn" id="likeBtn" onclick="toggleLike()">🔥 Нравится · <span id="likeCount">0</span></button>
+</section>
+
+<!-- ВХОД В АДМИНКУ -->
+<section id="page-admin-login" class="page">
+  <div class="sec">
+    <div class="sec-head"><h2>Админ-панель</h2><span class="tag-muted">// доступ по роли</span></div>
+    <div class="panel" style="max-width:480px;">
+      <div class="tag">вход в панель</div>
+      <label>Пароль роли</label>
+      <input id="adminPass" type="password" placeholder="Разработчик или Создатель">
+      <br><br>
+      <button class="btn-lime" onclick="tryAdmin()">Войти в панель</button>
+      <button class="btn-ghost" onclick="go('home')">Отмена</button>
+      <p class="tag-muted" style="margin-top:18px;">smw123 — разработчик · owner34fg — создатель</p>
     </div>
-    <div class="auth">
-      <div>
-        <h3>// регистрация</h3>
-        <label>Логин</label><input id="reg-u" placeholder="придумайте логин">
-        <label>Пароль</label><input id="reg-p" type="password" placeholder="придумайте пароль">
-        <button class="btn lime" onclick="register()">Зарегистрироваться</button>
-      </div>
-      <div>
-        <h3>// вход</h3>
-        <label>Логин</label><input id="log-u" placeholder="ваш логин">
-        <label>Пароль</label><input id="log-p" type="password" placeholder="ваш пароль">
-        <button class="btn lime" onclick="login()">Войти</button>
-      </div>
-    </div>
-    <p class="note" style="margin-top:16px">регистрация нужна, чтобы ставить реакции на серии. данные хранятся локально в вашем браузере.</p>
-  </section>
-
-  <!-- СЕЗОН -->
-  <section id="season" class="page">
-    <div class="kicker">// все серии</div>
-    <h2 class="sec">УНИВЕР · 1 СЕЗОН</h2>
-    <div class="ksub">нажми на серию, чтобы читать</div>
-    <div class="grid" id="grid"><div class="card"><div class="ck">сезон 1 · серия 1 · <span class="badge live">вышла</span></div><h3>НАКАЧАЛИ ДЕВОЧЕК 😳 НЕОЖИДАННОЕ ВОЗВРАЩЕНИЕ 🫥 СМЕНИЛ СТИЛЬ 😦 ГЛАЗАМИ ЛУКИ 🤑</h3><p>Первый день в универе: драка Алины и Лизы, возвращение Романова и странные сообщения от незнакомца.</p><button class="btn lime" onclick="openSeries(1)">Читать ↗</button></div><div class="card"><div class="ck">сезон 1 · серия 2 · <span class="badge live">вышла</span></div><h3>УГРОЖАЮТ 😘 ПОСАДИЛИ ЗА ПОЖАР ☠️ СТАЛА МАЧЕХОЙ В 18 💔 ГЛАЗАМИ ЛУКИ 😭</h3><p>Лиза оказывается Алисой, Гуфа приговаривают к 5 годам, а Луке приходят угрозы.</p><button class="btn lime" onclick="openSeries(2)">Читать ↗</button></div><div class="card"><div class="ck">сезон 1 · серия 3 · <span class="badge live">вышла</span></div><h3>ОПАСНЫЙ ДР 🫠 Я СТАНУ ПАПОЙ 😵‍💫 ВЕРНУЛ ДРУГА 😦 ГЛАЗАМИ ЛУКИ 🫨</h3><p>Хитрый план против Лизы и Алины, день рождения Качалки, гендер-пати и шокирующий обморок Богдана.</p><button class="btn lime" onclick="openSeries(3)">Читать ↗</button></div><div class="card"><div class="ck">сезон 1 · серия 4 · <span class="badge live">вышла</span></div><h3>СМЕСТИЛИ ЗАВУЧА 😭 ПОПАЛ В КПЗ 😢 ПОДКИНУЛИ ДУРЬ И ОБОКРАЛИ 🥹 ГЛАЗАМИ ЛУКИ 🤬</h3><p>Богдан в коме, Лука в КПЗ после драки за Полину, а Гриша оказывается 16-летним школьником и пропадает.</p><button class="btn lime" onclick="openSeries(4)">Читать ↗</button></div><div class="card"><div class="ck">сезон 1 · серия 5 · <span class="badge">скоро</span></div><h3>Скоро!</h3><p>Скоро!</p><span class="badge">скоро</span></div></div>
-  </section>
-
-  <!-- ЧТЕНИЕ -->
-  <section id="reader" class="page">
-    <div class="back" onclick="go('season')">← К списку серий</div>
-    <div class="kicker" id="r-kick">сезон 1 · серия 4</div>
-    <div class="reader"><h1 id="r-title">СМЕСТИЛИ ЗАВУЧА 😭 ПОПАЛ В КПЗ 😢 ПОДКИНУЛИ ДУРЬ И ОБОКРАЛИ 🥹 ГЛАЗАМИ ЛУКИ 🤬</h1></div>
-    <div class="rtext" id="r-body">Богдана увозят на скорой, Лука едет вместе с ним, он очень сильно просился в машину к врачам, причиной стал его приступ, который его мог убить, но ему вовремя оказали помощь. Минус: Богдан был без сознания даже в больнице.
-
-пока Лука навещал Богдана, он вспомнил про Апофиса, задумался, кто мог его порезать, и почему. в это время, он решил зайти к нему в палату, которую он уточнил у врачей, только была несостыковка. в этой палате никто не лежал на месте Апофиса. Лука не поверил, что Платон мог сбежать сам, поэтому направился к медсестрам и всё объяснил:
-— вашего пациента кто-то забрал через окно, можете хотя бы на 2 этаж ложить их? даже я в своё время сбегал спокойно.
-
-медсестра чуть не сошла с ума, женщина громко спросил у него:
-— ВСМЫСЛЕ ЗАБРАЛИ?!
-
-она ворвалась в палату, где её ждала обычная лежанка для пациента, в добавок ещё и пустая, но за то хорошо убранная.
-
-Лука вернулся к Богдану в палату, взял его за руку, шепотом сказал для себя:
-— я отомщу этому человеку.
-
-парню сообщили не лучшую новость, у Богдана была временная кома. он не умер, но и пока что не жив, если подумать. к нему навестить его пришла девочка со школы, Влада. она стояла прямо у него, и молчала.
-Луке показалось это странным, девушка никогда почти не общалась с ним, лишь по учебе. они перекинулись взглядами, и парень быстро ускользнул с больницы, покуривая сигарету и прогуливаясь по улице пьяным и грустным. парню позвонили на телефон, это была Полина. Лука ожидал услышать хоть одну хорошую новость в столь ужасный день. но его надежда сменилась огорчением.
-— ало, всё в порядке милая? - спросил Лука.
-
-в ответ послышалось тихим голосом:
-— нас с Ксюшей кто-то преследует. мы идём прятаться в заброшку, до наших домов далеко, ещё и он звонит тоже куда-то... он увидел, что я звоню кому-то, и решил также сделать.
-
-голос Ксюши перебил пару:
-— быстрее, Полин!
-
-Лука поймал ближайшее такси за короткое время, выбросил сигарету в сторону и поехал прямо к заброшке, перекручивая ужасные исходы событий у себя в голове.
-
-ехал он примерно минут 5, он написал Полине, не стал звонить, спросил где она, а та ответила, что они на 1 этаже с Ксюшей. Лука вышел с машины и мигом ворвался в здание. там он увидел парня, который что-то искал, на вид он был ужасным, усы неприятной формы, противный запах и маленько выросшая борода.
-— стоять! - крикнул Лука в его сторону.
-парень посмотрел на Луку и посмотрел на него с такой неприязнью, будто ему помешали в чем-то:
-— кто ты?! и что тебе нужно?
-
-Полина и Ксюша вышли, Полина показала пальцем на него:
-— ЭТО ОН, ТАК Я ЕГО УЗНАЛА, ЭТО АНТОН ИЗМЕСТЬЕВ ИЗ ДРУГОЙ ГРУППЫ, КОТОРЫЙ ЛЕЗЕТ КО МНЕ УЖЕ В КАКОЙ РАЗ! Я НЕ БУДУ С ТОБОЙ ВСТРЕЧАТЬСЯ, МЫ УЖЕ 4 ГОДА ВМЕСТЕ С ЛУКОЙ!
-
-Лука не стал терпеть, или что-то говорить, он принялся за действия, и накинулся на парня кулаками, забивая ему лицо до крови. Ксюша попробовала его остановить и кричала:
-— ЛУКА, ОТПУСТИ ЕГО, ТЫ ЕГО УБЬЕШЬ!
-
-Лука на секунду остановился, но парень весь в крови проговорил с трудом:
-— она всё равно будет моей)
-
-Лука сорвался и ударил его ещё раз, доведя до потери сознания. он встал, но это длилось недолго, ворвалась полиция и скрутила его, парень этого не ожидал, видимо Атон звонил в полицию и успел им соврать:
-— не с места, вы арестованы.
-вы имеете право хранить молчание.
-
-Лука начал кричать Полине и Ксюше:
-— СКАЖИТЕ ГРИШЕ И РОСТИКУ!
-
-— заткнись. - пригрозился один из копов.
-
-Полина и Ксюша побежали хотя бы провожать его, но поехать за ним не смогли. Полина была на нервах, она не знала, что предпринять:
-— бля, что делать?
-
-Ксюша посоветовала ей, пока было время:
-— звони Грише и Ростику!
-
-девочки пытались дозвониться, но не получалось. Ксюша достала электронку, переживающе начала парить и придумала:
-— утром пойдём в универ, поговорим с Ростиком, другого выхода нет. пошли ко мне переночуем, я тебя одну оставлять не хочу.
-девочки пошли ночевать у Ксюши. они хорошо поспали, хоть и с огромным стрессом, из-за проблем, ребёнок Луки и Полины казался меньшей проблемой.
-утром они быстрее пошли в универ, чтобы зайти в свой кабинет и поговорить с Ростиславом.
-
-Ростислав в это время спорил с Алиной, которая сидела рядом с ним, Ксюша и Полина подслушали разговор, Ростислав кричал на неё:
-— тупая потаскуха, я тебе не отдам ребёнка, слышишь? ТЫ ЛИШИШЬСЯ ПРАВ НА НЕГО, ТУПАЯ СОЛЕВУХА! думала, что если притащишь меня в универ спать рядом с тобой за одним столиком, так сразу всё поменяется? ТЫ БЛЯТЬ С ЛАСТИКСОМ И КЕМ ТОЛЬКО НЕ ХОДИЛА.
-
-Алина прослезилась перед ним:
-— я с Ластиксом на самом деле не встречалась! я хотела тебя позлить, прости меня. 
-
-Ростислав не стал её слушать и перебил, устав от её объяснений:
-— ты уже достаточно показала, что ты из себя представляешь. ИДИ И СВОИМ 7 ПАРНЯМ НОТАЦИИ ЧИТАЙ. А МНЕ НРАВИТСЯ КСЮША, ЕСЛИ ТЫ НЕ В КУРСЕ!
-
-Алина встала в слезах и потопала к выходу, вместе с этим говоря ему последние слова:
-— я перехожу на домашнее обучение, а Давид улетает. прощай, Ростик. забирай мои права на ребёнка. ты молодец. удачи вам с Ксюшей. 
-
-Ксюша и Полина спрятались в другой части коридора, а то Алина поняла бы, что они всё слышали, да и Ростик тоже.
-Полина порадовалась за Ксюшу:
-— за то на тебя нормальные парни смотрят, не то что этот усатый таракан)
-
-Ксюша вздохнула глубоко и улыбнулась:
-— а он правда неплохой, только давай через 3 минуты зайдём, а то он поймёт всё, что мы слышали. 
-
-девочки так и сделали, через 3 минуты зашли в кабинет, где сидел Ростислав и не подозревал, что девочки всё слышали. 
-
-Ростислав заметил, что на них лица нет, и они грустные, он решил уточнить, всё ли в порядке:
-— доброе утро девочки, всё нормально?
-
-Ксюша была грустной и злой:
-— да нихуя не доброе, Луку вчера задержали за то, что он защищал Полинку от какого-то урода из другой группы, его потом скорая кстати забрала.
-
-Ростислав поправил прическу нервничая, выбрасывая окурок потухшей сигареты в окно с первого этажа. он побледнел и окаменел:
-— всмысле забрали Луку? а за что?
-
-девочки сели ему рассказывать всё, как есть. они говорили где-то минуты 5, после чего Ростислав ответил им, не задумываясь:
-— он поступил правильно, да.. усатый знатно постарался с подставой. нужно внести залог, давайте у Гриши возьмём, а то мне за ребенком ухаживать в основном за деньги приходится, Ксюша тоже финансово помогает мне.
-
-уже Гриша, а не привычный Григорий Петрович зашел в кабинет к ребятам. за ним зашла Влада, которая тихо села на заднее сидение и положила голову под руки, затыкая себе уши. Гришу провожал Никита Андреевич, который кричал как бешеная собака, которую погладили:
-— НАСЛАЖДАЙТЕСЬ, ВАШ ГРИША ТЕПЕРЬ СИДИТ С ВАМИ, ОН ТЕПЕРЬ ВАШ ДРУГ, ПУСТЬ ВАМ ВСЁ РАССКАЖЕТ.
-
-Ростислав осмотрел лицо Гриши, он казался совсем другим, не таким как был, парень задался вопросом:
-— Гришка, ты побрил лицо? ты какой-то другой..
-
-Гриша кинул портфель на сидение и сел с улыбкой:
-— да. я сфальсифицировал свои документы, из-за чего смог устроиться сначала завучем, а теперь тут, замом, правда моя работа закончилась, и не 20 мне. мне 16 лет. я простой школьник, который просто хорошо учился и зубрил.
-
-Никита Андреевич орал на него снова, без остановки:
-— ДА СКАЖИ СПАСИБО, ЧТО ТЫ ОТДЕЛАЛСЯ ШТРАФОМ, МАЛЕНЬКАЯ ЗМЕЯ, ТВОЁ МЕСТО В КОЛОНИИ ДЛЯ НЕСОВЕРШЕННОЛЕТНИХ. БЛАГОДАРИ МЕНЯ ЗА ТО, ЧТО ТЫ ПРОСТО СТАЛ СТУДЕНТОМ И ЭТИМ ОБРАЗОМ ОТБЫВАЕШЬ НАКАЗАНИЕ.
-
-Ксюша лишилась дара речи, услышав всё это, девушка приподняла подбородок и затем лицо Гриши, спросив:
-— Гриш, зачем тебе это нужно было?
-
-Никита Андреевич добавил им в след:
-— пусть вам и объяснит всё, а я пошел работать, удачного вам дня.
-
-Ростислав спародировал его слова и мимику:
-— а вам удасного хуйяяя))
-
-Гриша заржал достал из под кармана айкос, закурил его и присел на своё новое место и дал ответ Ксюше:
-— я просто хотел что-то значить в вашей жизни, я добился своего, я хотел раскрыть всё как есть, но этот жирный и тупой зам Руслана Николаевича.. как же я его ненавижу. а всю вину на себя взял Максим Хатеров, поэтому я и в целости и сохранности тут.
-Ростислав опустил голову с осознанием того, что их старый друг снова покинул их, но он ответил Грише:
-— я тебя осуждать не буду, если ты нам желал лучшего, то значит на тебя не за что сердиться)
-
-Полина и Ксюша кивнули, девочки согласились с парнем лицами, Полина даже похлопала руками по его плечам:
-— ты хороший парень, не нужно опускать голову из-за зама, который тебе знаком, как 5 твоих пальцев, вспомни его предвзятое отношение к Луке и как тот давал отпор. держись также.
-
-Гриша обнял всех троих и успокоился, чуть не выранив слёзы. Качалка и Сева вошли в этот момент в кабинет, оба были какие-то разругавшиеся и не в настроении, Гриша дальше курил свой айкос и задавался вопросами:
-— че, посрались опять? подскажите, за кого болеть, или потом снова поменяются ваши стандарты и взаимоотношения? прям как моя должность.
-
-Сева покачал головой и потом сказал ему в ответ с каким-то внутренным страхом:
-— я подумал, давай я сяду к тебе, только не напоминай.
-
-Гриша кинул маленькую сигаретку, которая была уже непригодна для курения в айкосе, и кинул в лицо Севе, улыбнувшись:
-— не волнуйся, оно не горящее, как твоё пламенное сердце, полное предательства, подлости и гадости, сапожник гребанный. 
-
-Качалка посмотрел на Гришу с гордостью и похвалил его, думая, что тот выбрал его сторону:
-— хоть кто-то понимает меня..
-
-Сева тем временем чувствовал себя униженным, и сел на сидения.
-Гриша кинул в Качалку взятую с пола сигаретку и попал ему прямо в щеку, она упала. Качалка подошел к нему и толкнул со всей силы, пытаясь дать отпор бешеному Грише:
-— ТЫ ЧЕ, ИЗ ЗА СВОЕЙ  ПРОЕБАННОЙ ДОЛЖНОСТИ РУКИ РАСПУСКАЕШЬ?
-
-Гриша втащил ему как можно сильно, не удержав свои эмоции и последовал ответ тихим тоном:
-— нет, потому что ты просто выгодник, как и твой друг. всё, достали вы меня, я слышал разговор про Луку, и я вытащу его с КПЗ, я внесу залог, верну его обратно, не скучайте, сучки и мои три друга, ну и молчащая Влада, да Влада?
-
-Влада подняла голову, неужели кто-то обратил на неё внимание, кроме Богдана, который лежал в коме? девушка увидела, что все сидят для себя, подумала, что ей послышалось и она продолжила дремать у стола, думая только о спящем красавце, Богдане.
-
-Качалка прошептал себе под нос:
-— Гриша у меня ещё поплатится..
-
-в это время на семинар пришёл Данер, который тоже акцентировал внимание на их ссору:
-— ахахаххаха, опять эти в ссоре, ничего удивительного)
-
-тем временем у Луки в КПЗ был некий сюрприз, который его поджидал, попал он в КПЗ к Гуфу, которого он не ожидал увидеть.
-
-— Лука? что ты здесь забыл?) - задался вопросом Гуф, который уже не так уж давно там сидел.
-
-— парня избил, который к Полине лез, - ответил Лука.
-
-— понятно, что у вас там нового?
-
- Лука присел на корточки и продолжил рассказывать:
-— да всё хуево, Лизу выперли же, Ростик и Алина уже всё, он поладил с Ксюшей, она помогает ему с малышом, они его забрали к нему, Богдан в коме..
-
-— ВСМЫСЛЕ В КОМЕ, АХУЕТЬ. в другой камере кстати Сейн, Арминал и Хаффнер тусуются, они кстати не шумные, тут они себя адекватно ведут.
-
-— рад, но мне бы выбраться отсюда поскорее..
-
-— Лука, вот и твоё спасение идёт.
-
-это был Гриша, и вместе с ним полицейские, а рядом с ними был какой-то мужчина, высокий, выглядел серьёзно, в деловой одежде, напоминал влиятельную шишку. Луке открыли камеру и ему велели:
-— выходи. залог внесли за твой выход, как и за твоего дружка. 
-
-Лука вышел, и решил попрощаться с Гуфом:
-— я был рад с тобой увидеться, считай я пришёл на долгое посещение. надеюсь ещё встретимся.
-
-— пока Лука, я буду скучать..
-
-Лука, Гриша и этот мужчина вышли вместе с участка. мужчина представился уже вне здания:
-— Пётр, отец этого засранца.
-
-— приятно познакомиться, я Лука..
-
-парень пожал ему руку. мужчина тоже, но он был злым, это читалось по его глазам, он продолжил говорить:
-— вы оба понимаете вообще, что творите? один бьёт кого попало, а второй целый год через мои связи фальсифицирует документы и нелегально работает на территории школы, а я думаю, что он учится, вам нормально парни? учитель и завуч в 16 лет, вот это вы придумали.
-Лука застыл, он не знал что сказать, Гриша тоже сгорал со стыда. Лука посмотрел сначала на Петра, потом на Гришу, и пробормотал:
-— Гриш, ты в своём уме?
-
-парень молчал, он не знал, что говорить, он лишь постарался защитить друга:
-— пап, он не знал про это если что. он избил того парня, потому что тот домогался к его девушке.. не злись на него.
-
-Пётр кивнул, сердито посмотрел на сына и ответил:
-— хорошо, Луку я ещё понимаю, но ты то куда? ты нормальный? дома тебя ждёт серьезный разговор, и ты будешь наказан. весь в мать пошел.
-
-Гриша чуть ли не задохнулся в слезах, и убежал, отец пошел за ним и пытался догнать:
-— Гриша, стой! Гриша!
-
-парень убежал быстро и далеко, отцу не удалось его догнать, но он сел в машину и поехал его искать, а Луке осталось лишь пойти в университет, чтобы понять, что там происходит.
-
-он заскочил на лекцию, которую вёл Дойз, он параллельно обучал ребят другим предметам, которые нужны были им. Лука зашел в кабинет и не поздоровался, он лишь сел рядом с Полиной и положил голову ей на плече, разговаривать на лекции нельзя было, ребята были очень рады.
-
-открылась дверь, вошел полицейский, Лука уже подумал, что начали искать Гришу, но его догадки были не оправданы. Ростислав и Ксюша тоже были рады его видеть, они поняли, кто помог Луке выбраться.
-
-полицейский с недобрым тоном попросил забрать студентов в участок:
-— здравствуйте, извиняюсь что отвлекаю вас от занятий, но у ваших студентов, у Анны и Егора нашли кое-что беловатое в шкафчиках. надеюсь вы поняли, о чем я. позвольте забрать их к себе в участок.
-
-Егор встал и помахал руками:
-— да что вы несёте? у меня в шкафчике еда, как и у Ани, ну и пару тетрадей!
-
-Аня встала и подтвердила его слова:
-— мы всегда вместе ходим на занятия, мы несём с собой одинаковые вещи и такое мы не трогаем. мы даже не курим, о чем вы вообще?
-
-— вот в участке вы это и докажете, — сказал полицейский, — встаньте и выйдите со мной.
-
-Дойз не смог отказать полицейскому:
-— хорошо.. забирайте их.
-
-полицейский спросил у группы ребят:
-— я не удивлюсь, если это кто-то из вас охраннику Романову сегодня кредитов навешал и пианино в универ ему заказал.
-
-в кабинет зашел новый студент, который просто до этого не смог ходить на занятия, его зовут Тимофей. он представился, объяснил причины отсутствия и сел на своё место.
-
-полицейский забрал парочку и вышел вместе с ними.
-Руслан Николаевич зашел в кабинет, пока все отходили от этой ситуации, он уже принёс ещё одну новость, так еще и рядом с ним Егор Зикипо стоял, у него лицо как у Гриши было.
-
-— здравствуйте студенты. Гриша, уже ваш одногруппник.. пропал. его ищет отец, он подумал, что тот сбежал на занятия, но его здесь нет, вы не знаете, где он?
-
-все покачали головой, никто ничего не знал. Лука лишь сделал вид, что не был с ними, но он тоже не понял, куда побежал Гриша, у него ситуация была, как и у его отца.
-
-Руслан Николаевич опустил голову и сказал:
-— хорошо, я вас понял. Огуз, Сева, заходите в кабинет, учеба никто не отменял, а ты будешь заниматься уборкой университета всю неделю, за то что избил их. эти тоже молодцы, на весь туалет разбирались, не могли бы вы это сделать за университетом? мы чудом ту школу забыли, в которой случилось то, что случилось. мне сложно отойти, лично ваше мнение не знаю. 
-
-Огуз и Сева недовольные сели на свои места, а Лука сделал объявление:
-— друзья, наш друг Богдан впал в кому, те кто смогут, давайте пойдём в больницу после занятий, навестим его.
-
-Егор Зикипо лишь заикнулся:
-— ну я как бы универ убираю.. не выйдет, извиняй.
-
-Руслан Николаевич выпер его в коридор, и попрощался со всеми:
-— молодцы, что волнуетесь о своих одногруппниках, учиться не забывайте и себя вести правильно. я работать. хорошего вам дня.
-
-прошло время лекции, Лука и Полина наконец-то смогли поцеловаться за стенами этого гнилого здания, а в больницу вместе с ними пошел новенький, Тимофей. парень успел с ними познакомиться. они навестили его, и встретили его мать.
-женщина поздоровалась с ребятами, она отличалась от того родителя, которого видел Лука днём, она была спокойная по характеру, и в этом моменте переживающая. 
-— вы его друзья? спасибо, что пришли.. я так хочу верить в то, что это всё не так, и это не правда. я даже жалею, что отказывала ему в актерстве. 
-
-Лука протянул ей пакет с продуктами, и дал ей в руки, а потом уже ответил ей спокойно:
-— проще будет сделать ему выбор самостоятельно, если вы ему это позволите, он будет сиять, находясь рядом с вами..
-
-женщина ответила ему:
-— да, ты прав. а это его девушка?
-
-Полина ответила матери Богдана:
-— нет, я девушка этого парня, я Полина, а он Лука, мы очень близкие друзья Богдана, он просто увидел неприятную картину, где его девушка стоит с другим. кстати, вот и Ростик мне пишет, что она перевелась.
-чего? ладно.. Богдану это бы не понравилось. а это Тимофей, новенький в нашей группе, он решил поддержать нас. Ростислав и Ксюша пришли бы, но у Ростислава дома дела серьёзные, не буду о них тут говорить.. (она имела ввиду ребёнка).
-
-в то же время, Ксюша и Ростислав были одни у него дома, ребёнок спал. они пили кофе и покуривали за столом. парень взял девушку за руку, между ними пробежала какая-то искра. 
-
-Ксюша сказала парню уверенно, но со страхом:
-— я слышала те слова, которые ты сказал Алине.. я рад, что ты мне доверяешь Ростик.. и я тебя тоже очень сильно люблю. 
-
-парень застыл, он не знал, что говорить, его переполняли страх и волнение одновременно. девушка подняла ему голову, и поцеловала его, этот поцелуй длился долго. 
-
-
-в это же время, в универе Арсен бегал за Дашей, называя своей женой, но девушка его отшивала всё время:
-— ПОШЕЛ НАХУЙ!
-
-парень продолжал всё время бегать за ней, но информатик Александр остановил его и попросил охрану вывести его с университета. Романов был напряжен при этом, ведь ему нужно было выплачивать долги.
-
-вернёмся к больнице, мама Богдана улыбалась, у неё чуть слезы не пошли:
-— спасибо ребят, что не забывайте о нем.. а эта девушка, которая изменила ему, она случайно не утром приходила? говорили, что брюнетка какая-то была здесь.
-
-Лука поднял голову и сказал ей уверенно:
-— нет, вы что! его бывшая  девушка блондинка, Мила, а приходила одна тихая и даже очень творческая девушка с нашей группы, Влада, она рисует очень красиво, правда я не понял, что она забыла тут, с ней не общается практически все.. странно, но я узнаю, если хотите.
-
-женщина успокоилась и выдохнула:
-— видимо он ей понравился? ладно, не буду себя грузить лишними мыслями. врачи ещё не знают, когда он очнется, шок у него был сильный.
-
-Полина взяла Луку за руку и похлопала Тимофея за плече:
-— так, мы должны пойти, рады были вас видеть,надеюсь он очнется скоро. удачи вам..
-
-женщина улыбнулась им и сказала тоже самое в ответ, друзья вышли из больницы и пара пошла своей дорогой, а Тимофей своей. Полина рассказала Луке:
-— в общем, мама в курсе о ребёнке, она отреагировала хорошо, давай пойдём ко мне в гости, она нас на ужин пригласила и заказала пиццу и роллы)
-
-— хоть одна хорошая новость, слава богу что ты со мной, я не знаю что бы без тебя делал, ещё и этот Антон..
-
-они поцеловались, девушка ответила ему:
-— спасибо что заступился.. я тоже очень люблю тебя, но нужно его наказать.
-
-— да, надо бы.. кстати, Гриша пропал, он после той ситуации поссорился с отцом, который и внёс залог за нас двоих, его тоже собирались задержать, но видимо папа этот, важная шишка города. он убежал, при нас. мы не знаем, где он, он его ищет.
-
-Серёжа Печенька позвонил Луке и Лука взял трубку, Сергей поделился тем, что его документ об опеке обжаловали, и Сергею придётся пожить либо под опекой отца Гриши, либо ехать в детский дом, Луку это напугало, он обещал что-то придумать.
-
-в то же время, Онли, Сандорик и Кранденвс застали Данила и Ирис целующихся за стенами университета, они были в ужасе. Кранденвс орнул:
-— бляя, бедный Гуф сука..
-Онли поделился с парнями новостью:
-— это не лучше. нас с Ритой обокрал Хорник, и то что кстати Лука посчитал её с Гришей парой, они просто друзья, они были пьяными блять. короче, я хз, как вернуть всё и найти хорника, там спиздили много денег. 
-
-Романов подслушал их разговор, он вмешался:
-— никому не говорите только, я и Хорник работали вместе, но он и меня кинул. теперь страдаете из-за этого как и вы, так и я. он заказал от моего имени пианино в универ, ещё и кредитов на моё имя взял много. если вы никому не скажете, я возмещу ущерб и вам. но вы должны мне помочь.
-
-Сандорик и Онли посмотрели друг на друга, и в ту же секунду вырубили охранника, Кранденвс напугался: "вы ебанутые!" и сбежал куда подальше.
-
-Полине позвонили на телефон, это был номер Гриши. девушка взяла трубку:
-— ало, Гриша? ты вернулся домой? Всё в порядке?
-
-там был голос женщины:
-— это мама Гриши, ты же его подруга, верно?
-
-— ну да..
-
-женщина плакала, это уже чётко было слышно в трубке:
-— Гриша пришёл ко мне домой, оставил записку и свой телефон без пароля, что нашел меня, оказывается нашел ключ под ковром и снова спрятал его там. я не знаю где его искать. вы знаете где он может быть? он после этого даже никому не писал.
-
-— нет, не знаю.. я его не видела сегодня в университете.
-
-— так он ещё и поступил в универ.. как же я скучаю по своему сыну..
-
-— мы обязательно его найдём и расскажем вам.
-
-— спасибо большое..
-
-Лука высказался после сброса звонка:
-—блять, этот папа походу зря гонит на мать. походу он не даёт ей видеться с ним. бедный Гриша, давай после ужина пойдём искать его везде тупо.
-
-девушка кивнула и пошла с ним к себе. они шли по дороге. Ростик и Ксюша в это время лежали вместе в обнимку. Луке позвонили, парень снова взял трубку:
-— кто это?
-
-— Алина! Лука, помоги мне, кто-то выкупил всё, что подарил мне Ростик, это вы что-ли?
-
-— нет, не мы, Ростик щас дома, и он не владеет твоим имуществом даже, нет?
-
-— я не знаю, кто это из вас, но Ростику и Ксюше точно пизда. так и передай им.
-
-девушка была какой-то заплаканной и злой, она сбросила звонок.
-
-Лука закричал:
-— КОГДА УЖЕ ОТ НАС ОТСТАНУТ, СУКА!</div>
-    <button class="btn like" id="like-btn" onclick="toggleLike()">🔥 Нравится · 0</button>
-  </section>
-
-  <!-- АДМИН ВХОД -->
-  <section id="admin-login" class="page">
-    <div class="kicker">// доступ по роли</div>
-    <h2 class="sec">Админ-панель</h2>
-    <div class="adminbox">
-      <p class="note">введите пароль роли: Разработчик или Создатель.</p>
-      <label>Пароль роли</label><input id="adm-p" type="password">
-      <button class="btn lime" onclick="admLogin()">Войти в панель</button>
-      <button class="btn" onclick="go('home')">Отмена</button>
-    </div>
-  </section>
-
-  <!-- АДМИН ПАНЕЛЬ -->
-  <section id="admin-panel" class="page active">
-    <div class="kicker">// панель управления</div>
-    <h2 class="sec">Админ-панель</h2>
+  </div>
+</section>
+
+<!-- АДМИНКА -->
+<section id="page-admin" class="page">
+  <div class="sec">
+    <div class="sec-head"><h2>Админ-панель</h2><span class="tag" id="adminRoleTag"></span></div>
     <div class="tabs">
-      <button class="tab" onclick="tab('series',this)">Серии</button>
-      <button class="tab" onclick="tab('users',this)">Пользователи</button>
-      <button class="tab active" onclick="tab('code',this)">Код сайта</button>
-      <button class="tab" id="tab-roles" style="display: inline-block;" onclick="tab('roles',this)">Роли и пароли</button>
-      <button class="tab" onclick="admLogout()">Выйти из панели</button>
+      <button class="tab-btn on" onclick="adminTab('series',this)">Серии</button>
+      <button class="tab-btn" onclick="adminTab('users',this)">Пользователи</button>
+      <button class="tab-btn" onclick="adminTab('code',this)">Код сайта</button>
+      <button class="tab-btn" id="tabRoles" style="display:none;" onclick="adminTab('roles',this)">Роли и пароли</button>
+      <button class="tab-btn" onclick="adminLogout()">Выйти из панели</button>
     </div>
-    <div id="pane-series" class="pane">
-      <h3 class="kicker">// редактор серий</h3>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:520px">
-        <div><label>Сезон</label><input id="ed-season" type="number" value="1"></div>
-        <div><label>Серия №</label><input id="ed-episode" type="number" value="1"></div>
+
+    <div id="pane-series" class="tab-pane on">
+      <div class="panel">
+        <div class="tag">редактор серий</div>
+        <div class="two">
+          <div><label>Сезон</label><input id="edSeason" type="number" value="1" min="1"></div>
+          <div><label>Серия №</label><input id="edEp" type="number" value="2" min="1"></div>
+        </div>
+        <label>Название</label><input id="edTitle">
+        <label>Краткое описание</label><textarea id="edDesc" rows="2"></textarea>
+        <label>Текст серии</label><textarea id="edContent" rows="14" style="font-family:'Courier New',monospace; font-size:13px;"></textarea>
+        <label>Статус</label>
+        <select id="edStatus"><option value="published">Опубликована</option><option value="soon">Скоро</option></select>
+        <br><br>
+        <button class="btn-lime" onclick="saveSeries()">Сохранить серию</button>
+        <button class="btn-ghost" onclick="loadForEdit()">Загрузить выбранную для правки</button>
       </div>
-      <label>Название</label><input id="ed-title">
-      <label>Краткое описание</label><input id="ed-desc">
-      <label>Текст серии</label><textarea id="ed-content" class="ed"></textarea>
-      <label>Статус</label>
-      <select id="ed-status" style="max-width:260px"><option value="published">Опубликована</option><option value="coming">Скоро</option></select>
-      <button class="btn lime" onclick="saveSeries()">Сохранить серию</button>
-      <button class="btn" onclick="loadSeriesForEdit()">Загрузить выбранную для правки</button>
     </div>
-    <div id="pane-users" class="pane">
-      <h3 class="kicker">// читатели</h3>
-      <table><thead><tr><th>Логин</th><th>Роль</th><th>Лайков</th></tr></thead><tbody id="users-body"><tr><td></td><td>Разработчик</td><td>0</td></tr><tr><td>KI11Ov</td><td>Читатель</td><td>0</td></tr></tbody></table>
-      <p class="note">пароли и данные хранятся локально в этом браузере.</p>
-    </div>
-    <div id="pane-code" class="pane active">
-      <h3 class="kicker">// исходный код сайта</h3>
-      <p class="note">правь код вручную (осторожно) или просто скачай актуальную версию — все изменения из панели уже вшиты в неё.</p>
-      <textarea id="code-view" class="codeta" spellcheck="false"></textarea>
-      <button class="btn lime" onclick="downloadSite()">⬇ Скачать обновлённый файл</button>
-      <button class="btn" onclick="refreshCode()">Обновить код</button>
-    </div>
-    <div id="pane-roles" class="pane">
-      <h3 class="kicker">// пароли ролей · только разработчик</h3>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:520px">
-        <div><label>Разработчик</label><input id="role-dev" type="text"></div>
-        <div><label>Создатель</label><input id="role-creator" type="text"></div>
+
+    <div id="pane-users" class="tab-pane">
+      <div class="panel">
+        <div class="tag">читатели</div>
+        <table><thead><tr><th>Логин</th><th>Роль</th><th>Лайков</th></tr></thead><tbody id="usersBody"></tbody></table>
+        <p class="tag-muted" style="margin-top:14px;">Пароли и данные хранятся локально в этом браузере.</p>
       </div>
-      <button class="btn lime" onclick="saveRoles()">Сохранить пароли</button>
     </div>
-  </section>
+
+    <div id="pane-code" class="tab-pane">
+      <div class="panel">
+        <div class="tag">исходный код сайта</div>
+        <p style="color:var(--muted); font-size:14px; margin-top:10px;">Правь код вручную (осторожно) или просто скачай актуальную версию — все изменения из панели уже вшиты в неё.</p>
+        <textarea id="codeBox" class="code-editor" spellcheck="false"></textarea>
+        <br><br>
+        <button class="btn-lime" onclick="downloadSite()">⬇ Скачать обновлённый файл</button>
+        <button class="btn-ghost" onclick="refreshCode()">Обновить код</button>
+      </div>
+    </div>
+
+    <div id="pane-roles" class="tab-pane">
+      <div class="panel">
+        <div class="tag">пароли ролей · только разработчик</div>
+        <div class="two">
+          <div><label>Разработчик</label><input id="roleDev"></div>
+          <div><label>Создатель</label><input id="roleCreator"></div>
+        </div>
+        <br><button class="btn-lime" onclick="saveRoles()">Сохранить пароли</button>
+      </div>
+    </div>
+  </div>
+</section>
+
 </main>
-<footer>
-  УГЛ — УНИВЕРСИТЕТ ГЛАЗАМИ ЛУКИ · ФАНФИК · СЕЗОН 1 · «НЕКОТОРЫХ ВОЗВРАЩЕНИЙ ЛУЧШЕ НЕ ЖДАТЬ»<br>
-  <a href="tg://resolve?domain=shglluka">t.me/shglluka</a>
-</footer>
 
-<script id="ugl-data" type="application/json">{"series":[{"season":1,"episode":1,"title":"НАКАЧАЛИ ДЕВОЧЕК 😳 НЕОЖИДАННОЕ ВОЗВРАЩЕНИЕ 🫥 СМЕНИЛ СТИЛЬ 😦 ГЛАЗАМИ ЛУКИ 🤑","desc":"Первый день в универе: драка Алины и Лизы, возвращение Романова и странные сообщения от незнакомца.","content":"всем привет, друзья. я обещал вернуться, вернулся. начинаем всё по новой, фанфику давно пора было воскреснуть. проявите максимальный актив в виде реакций и комментариев, надеюсь мы все соскучились, погнали.\n\nэто было утро, 21 сентября. я спал, осеннее утро настало, солнечные лучи освещали мою комнату. меня разбудила Полина, которая стояла у моей кровати, ребёнок лежал с няней, которой является Рита. она живёт у меня с тех пор, как ухаживает за Илюшей. она кормит его молоком из бутылки, выдавленным яблоком и прочей жидкой и мягкой пищей. я так и не понял, кто вернулся в универ из школьного времени, ведь моё прошлое пока что школа, а не универ.\n—любимый, ты встаёшь?- услышал я, находясь в состоянии, когда у меня полуоткрытые глаза.\n\nя поднялся с кровати, и поцеловал Полину. это был день универа, до этого все дни обычно были одинаковыми, а сегодня он особенный. мы идём в универ, так ещё и будем учиться в одной программе с моей девушкой. я умылся, оделся, достал макияж Полины, и сделал себя какой-то штучкой черную обводку у своих глаз. Полина удивилась, ей понравилось, по её улыбке читаемо было это:\n—удивительно, но тебе это очень сильно идёт.\n\nРита, которая жила у нас, тоже с этим согласилась:\n— даа, ты вообще другой какой-то теперь, но тебе к лицу)\n\n— ну значит я идеально подобрал стиль, ладно, поднимаем попки и дуем в универ, щас там этот Гладенко всех соберёт, интересно, в начале тоже отчислят людей, как в прошлом году, или нет) - сказал я иронично.\n\nребёнка пришлось оставить соседу, а мы пошли в универ. Ростислав и Богдан встретили меня с улыбкой на лице, я их обнял, когда увидел, было светлое утро, приятное.\nпришло сообщение от неизвестного:\n— скоро встретимся.\n\nя подумал, что это кто-то угарает надо мной. я спросил у Ростика:\n— как ты там? как провел время?\n\n— да не очень.. я знаешь о чем подумал, дай ребёнка мне, я позабочусь о нем, не хочу, чтобы он без матери рос.. да и моя мама за ним приглядывать будет. если у него не будет матери, то ничего..\n\nБогдан с хорошим настроением ответил Ростику:\n— че ты, додумался наконец взяться за малыша?\n\n— та да.. он всё таки мой, нельзя так. - ответил Ростик с уверенностью.\n\nя сам пришел в хорошее настроение, Полина тоже, я ответил Ростику:\n— удобно будет сегодня ночью забрать его?\n\nРостик без колебаний ответил мне:\n— да без проблем)\n\nя ухмыльнулся, Богдан взял меня и потащил за гаражами покурить вдвоём. он излил мне душу:\n— мне чёт папа запрещает записаться к Руслану Николаевичу в актёрскую секцию, говорит не моё, как думаешь, может стоит делать так, как я хочу?\n\nя стрельнул у него сигарету и закурил, после сказал в ответ:\n— да думаю стоит чувак, тебе то что по душе, это и выбирай, ты конечно станешь будущим дипломатом, но актёром тоже не плохо будет, прям как президент Украины... ахахахахах)\n\nБогдан толкнул меня с легка:\n— ну ты и шутник, Лука)\n\nмы курили вместе, пока не заметили интересную картину.\n\n— СОЛЕВАЯ ДАВАЛКА! - прозвучал крик рядом, знакомый голос девушки.\n\n— А ТЫ ФЕЙКУХА БЛЯТЬ, - кричал в ответ ещё один знакомый голос.\n\nБогдан выглянул вместе со мной с ахуевшим лицом, не ожидая такого:\n— это что, Алина и Лиза Вандал дерутся? пошли посмотрим..\n\nмы приблизились к ним, девушки драли друг друга за волосы и применяли друг на друга силу.\n\n— КУРИЦА, ТЕБЯ ДАВИД НЕ БУДЕТ ПРОЩАТЬ, ОН ТЕБЯ ЗА БАНКУ МЁДА ПРОДАСТ! - кричала Алина, вдираясь в её чёрные волосы.\n\n— А У ТЕБЯ БЫЛО ДОХУЯ ПАРНЕЙ, И ЧЕ? - та тоже сопротивлялась, ударяя её.\n\nБогдан крикнул мне:\n— давай остановим их, пока не прикончили друг друга!\n\nя еле сказал с трудом:\n— Бодя, они девочки.\n\nнас спасла Ксюша Мсфк, которая вышла покурить, и взяла с собой Полину, они оказывается подружились, что меня порадовало. Ростислав тоже с ними стоял, в одной компании. Ксюша разняла девочек, оттолкнув их от друга друга и прекратив долгую драку. Алина встала, я постарался её успокоить, взяв за руки:\n— Алинка, ты не поранилась?\n\nдевушка толкнула меня на эмоциях:\n— ЛУКА, ОТВАЛИ ОТ МЕНЯ!\n\nона убежала ко входу, Лиза ушла с другой стороны.\n— вот тебе и начало учебного дня блять, - сказал Ростислав, - вернулись сразу обе.\n\nКсюша Мсфк закурила сигарету и просмеялась:\n— бля, и обе с приветом вернулись, они перенюхали всё лето, а я вот пиво пила, и переживала за то, что школу закрыли, но за то нам обеспечили учёбу тут, главное не проебать её и не отчислиться..\n\nПолина согласилась с ней:\n— дааа.. а то в те годы мы настрадались, слава богу мы ещё живы, короче, погнали лучше на лекцию, а, перед этим же мы ещё должны Руслана Николаевича послушать, побежали!\n\nБогдан попрощался:\n— так, я с Милой (миниблондой) увижусь, я обещал ей вместе постоять в это время, ждите на лекции)\n\nя, Ростислав, Полина и Ксюша Мсфк пошли вместе ко входу, Богдан побежал к Миле.\n\nРуслан Николаевич начинал свою речь:\n— всех приветствую, я так понимаю, после удачных летних каникул, у нас есть уже несколько студентов, которые перевелись, это Роза, Даник, Коля (Сейн), который отправлен в диспансер и Егор (Флемса). также у нас сидит в тюрьме Хаффнер, за благие, но за нарушаемые дела.\n\nя увидел Лизу в компании незнакомого мне парня, подумав, что он и писал мне те странные сообщения. они держались за руки, я уже понял, что это её первый парень.\n\nРостислав для меня неожиданно попросил дать ему сигарету:\n— дай одну по братски.\n\nя у него спросил с удивлением:\n— Ростик, ты курить начал?\n\nпарень кивнул головой и ответил мне, подняв её:\n— да, тяжело после неё и её поступков. мы разошлись на ужасной ноте.\n\nя понимал его и его состояние, так что протянул ему сигарету и зажигалку, зная что её тоже у него не будет. он закурил и продолжил слушать Руслана Николаевича.\n\nРостислав шепнул мне тихо:\n— а тебе идёт этот новый образ, не сразу заметил)\n\n— пасиба, - ответил я шёпотом.\n\nРуслан Николаевич произнёс коронные слова:\n— и заместителем моей должности в этом году будет Григорий Петрович, он заслужил.\n\nНикита Андреевич смотрел на них с уничтоженным лицом. Григорий Петрович вышел к Руслану Николаевичу и пожал ему руку:\n— спасибо большое за доверие, обещаю не подводить вас, Руслан Николаевич.\n\nНикита Андреевич сказал ему:\n— поздравляю вас!\n\nпо его лицу читалось, что он был не рад, это я увидел и на лицах Алины и Лизы Вандал.\nРостик сказал мне с улыбкой:\n— они сделали мой день, убрали этого сталкера Алины, и поставили моего друга! смотри, это Гуф и Ирис стоят, они че, помирились?\n\nлекции объявили открытыми, мы пошли на свою лекцию, пока Григорий Петрович нам рассказывал о предмете и мы не слушали его, мы переговаривались.\n\nя сел с Егором, правда Аня на меня косо смотрела, она села рядом с Настей, бывшей Егора. сзади нас присели Ростик и Качалка, справа Богдан и Мила, справа сзади Полина и Ксюша, уже сзади них Аня и Настя.\n\nГригорий Петрович увидел что-то у Алины на столе, там был какой-то пакет.\n— Алиночка, это что?! ОБЪЯСНИ МНЕ!\n\nона разрыдалась со словами:\n— это всё Лиза, проститутка, курица, давалка, дырка!\nдевушка выбежала с кабинета, а Лиза и её парень остались довольными.\n\nГригорий Петрович сказал Лизе:\n— Елизавета, ты и Алина мне не очень нравитесь по вашим поведениям уже с первого дня. после лекции ко мне зайдёте, будем решать, и вы молодой человек тоже, ваше имя я пока не знаю.\n\nКачалка обратился к нам сзади:\n— у нас уже дурь толкают в универе?\n\nРостислав засмеялся от его слов:\n— ты мою бывшую не знаешь что ли?\n\nЛиза Вандал и её парень вышли с лекции, оставив нас.\nРостик позвал Ксюшу:\n— псс! го после лекций групповое задание сделаем вместе, ты, я, Лука и Полина.\n\nКсюша кивнула головой:\n— окей, к вечеру давайте как раз.\n\nГригорий Петрович закончил лекцию и вышел недовольным. выйдя в коридор, он испарился, мы тоже вышли в коридор.\nздание охранял знакомое нам лицо, это был.. ОЛЕГ РОМАНОВ? он стоял и общался с Данером и Григорием Петровичем.\n\nЛиза и Алина быстро проскочили мимо него, и ушли в кабинет, чтобы выяснить, что случилось, ожидая Григория Петровича. Никита Андреевич был расстроен, но ничего не мог поделать.\n\nя, Ростик, Полина и Ксюша вышли с универа с другой стороны.\nмы с Ростиком и Полиной поехали в наш дом, взяв Риту, чтобы забрать малыша. мы успешно приехали и отдали ему его.\nя провожал Ростика, выйдя с ним в одиночку на улицу, он выносил с собой ребёнка, я спросил у него:\n— бля, Романов вернулся, какой же ужас.. думаешь он и Григорий Петрович будут нас трогать теперь?\n\nРостик закурил и сказал с трудом, понимая проблему:\n— от них можно всё что угодно ожидать.\n\nмы увидели Ластикса, который лупил Качалку и Киллова у подъезда Ростика:\n— че вы к Алине липли общаться, а? о, этот после Алины на Ксюшу переключился, про тебя я тоже знаю, ты же бывший Алины, лучше бы с Розой встречался)\n\nРостик дал мне ребёнка в руки, и ударил его в лицо:\n— че ты ляпнул, козел?\n\nя взял ребёнка в руки, который заплакал от шума, попросив их замолчать:\n— он плачет, сука, прекращайте!\n\nя его укачивал на руках, в то время как Ластикс ударил Ростика в лицо, он упал без сознания на асфальт, к счастью не ударился, Ластикс убежал после этого, испугавшись, что убил его:\n— сука... \nКиллов и Качалка были в синяках. спустилась женщина, которая сказала:\n— Ростик, сынок, что с тобой?! а это мой внук?\n\nя ответил ей:\n— да, он.. возьмите его, а мы Ростика поднимем в квартиру, это подонок из нашего универа его отключил.. ну же, помогайте, балваны!\n\nКачалка и Киллов помогли мне поднять его, и привести в сознание уже у него дома. Качалка начал рассказывать нам:\n— этот Дамир сегодня не в духе, он больной, в прошлом году оскорблял мою семью, просто шизофреник.\n\nКиллов ответил ему со смехом:\n— хахааа, блин, ты не в курсе, что Романов ещё вернулся в универ охранником работать? А?\n\nКачалка побледнел:\n— не знал..\n\nмама Ростика угостила нас:\n— мальчики, выпейте лимонада, я пирожное достану.\n\nКиллов ответил ей:\n— не стоит, не надо.. мы скоро уйдём..\n\nРостик открыл глаза и заговорил, ребёнок уже лежал на диване:\n— а? я живой? я этого Дамира завтра не оставлю в покое.\n\nего мама сказала ему:\n— смотри только потом в ментовку не попади, осторожней.\n\nя улыбнулся Ростику и попрощался:\n— рад, что ты пришёл в себя, пошли со мной, балбесы. а то вы в ещё одну проблему попадёте, спасать вас некому будет блин.\n\nпарни последили за мной, Ростик попрощался с нами, как и его мама. Ластикс курил у подъезда, и начал типо извиняться:\n— ну я же не знал, что он выключится, блять\n\nя не обратил внимания, Киллов дал ему по морде и повалил, после чего мы убежали, он там заныл. я взял свою сигарету и закурил её, после чего проводил парней до их домов.\n— спасибо Лука, - слышал я от них, доводя до домов.\n\nя поднялся к себе домой, там меня встретила Ксюша Мсфк, но почему она была одна там?\nона сказала мне разнервничаясь:\n— ты только не переживай, Полина уехала в больницу, у неё заболел живот и её начало тошнить.. впустят нас туда только завтра, так что смысла ехать туда нет. я решила остаться у вас с её разрешением.. а где Ростик?\n\n— да ему тоже хреново стало, он дома остался, ребёнок тоже у него..\n\nКсюша запереживала:\n— блин, я помогу ему там, короче, я погнала к нему, дай его адрес записать..\n\nя дал ей адрес Ростика, она обулась и выбежала из квартиры, я остался на едине с собакой.\n\nко мне домой постучались, я подумал, может это Ксюша вернулась?\nя попивая сок, открыл дверь, там стояли Богдан и Мила.\nМила рассказала тихо, чтобы не поднять на шум соседей:\n— у тебя во дворе валяются две девочки и два парня, один значительно старше всех троих, это походу наш бывший завуч со школы..\n\nБогдан был на нервах и курил:\n— это Алина, Лиза, её парень и Никита Андреевич, избитые и под чем-то.. их подвела какая-то тачка к твоему двору, когда мы проходили мимо..\n\nя выглянул в окно, там действительно лежали они.\n— это снова началось?","status":"published"},{"season":1,"episode":2,"title":"УГРОЖАЮТ 😘 ПОСАДИЛИ ЗА ПОЖАР ☠️ СТАЛА МАЧЕХОЙ В 18 💔 ГЛАЗАМИ ЛУКИ 😭","desc":"Лиза оказывается Алисой, Гуфа приговаривают к 5 годам, а Луке приходят угрозы.","content":"Лука был взволнован, он спустился вниз на нервах вместе с Богданом и Миниблондой, решил взять то, что выпало из кармана Лизы, то что его там ждало, вызвало в нем разочарование, парень с любопытством открыл паспорт, в котором было написано имя девушки: Алиса. \nдевушка врала ему о своём имени, ему было как-то плевать на то, что Лиза, её парень, Алина и Никита Андреевич лежали на земле без сознания. Лука не стал им помогать, и просто ушел, потому что понял, как они заврались.\nБогдан и Миниблонда лишь успели попрощаться с ним, перекинувшись словами:\n— спокойной ночи, Лука..\n\nи тот конечно же оставил им короткий ответ:\n— ага, и вам\n\nпарень достал очередную сигарету с кармана, закурил, и вернулся в квартиру, где его встретил спящий пёс на его диване. он не стал мешать ему, и лёг рядом, обняв питомца. он так и заснул. ему приснился интересный сон, где Сандорик прижимал его к стене в туалете и говорил громко:\n— СУЧКА БЛЯ, Я ТЕБЯ ВЫЕБУ!\n\nпроснувшись утром с резким шоком от такого сна, парень слетел с кровати, а пёс полетел на пол, улыбнулся, покушав свою еду. Лука встал и пошел умываться, после чего достал одежду со шкафа, оделся и пошел в универ, оставив пса дома.\n\nуже в универстите, его ждал сюрприз, войдя внутрь, он заметил, как Ксюша и Ростислав сидели вместе в аудитории. они общались с очень жадным интересом, который привлёк Луку. парень спросил у них:\n— привет, вы уже так быстро сблизились?\n\nКсюша дала ему по башке нежно, ответив:\n— да, вот вчера спросила у него когда с ним вместе проект сделать, он прямо вчера и предложил, делали вместе, даже с его мамой познакомились и я увидела замечательного ребенка, с которым я постараюсь ему помогать)\n\nв эту аудиторию зашла Лиза Вандал, которая всё услышала, но она была без своего парня. девушка поправила свои чёрные прямые волосы и прокомментировала услышанное:\n— это первая история, когда мачеха добрая, а мама злая и пока что не мертвая, так еще и солевая)\n\nКсюша сказала Лизе в ответ и иронично и серьёзно:\n— так а че, она меня вообще не любит фиг пойми за что, так что я согласна. ладно, иди по своим делам, у нас свои разговоры.\n\nЛиза, точнее в глазах Луки уже Алиса села на своё место. Ксюша повернулась к Луке и сказала ему:\n— Полину завтра выпишут, ответы на анализы как раз придут, а Ростик реально хороший парень..  \n\nРостик и Лука слегка ухмыльнулись, после чего Лука сел на своё место, и посмотрел на Алису, которая притворялась Лизой по имени. \n— эй, Алиса, ты в курсе, что я сейчас сделаю? смотри.\n\nдевушка встала быстро, и чтобы ничего не случилось, сказала первой:\n— меня зовут Алиса. только не осуждайте меня за это, я сменила на Лиза, чтобы обезопасить себя.\n\nвсем было как-то всё равно, но ребята спокойно отнеслись к уже Алисе Вандал. Ростислав продолжил диалог с Лукой:\n— так вот, о чём я говорил.. Романов знаешь как выжил? он парашют раскрыл тогда, и вообще в реку упал, он бы и так выжил, вот хитрец.. даже и не умирал, а просто сбегал..\n\nАлина забежала в аудиторию психованной, она увидела Лизу и дала ей пощёчину, на эмоциях она вскрикнула:\n— сказала бы им, что украла чей-то паспорт и со своим парнем сделала пластику, чтобы быть похожими на другую пару, Алису и хз кого, вы ебанутые?\n\nвсе обернулись с шоком, Романов уже был шуткой по сравнению с этой информацией. Богдан снова опустил голову, услышав это:\n— опять врешь, ну Лиза, я тебя не понимаю.\n\nКачалка отреагировал страннее всех:\n— я с Лизой помирился и не буду ничего плохого в её сторону говорить)\n\nАлина ударила по стулу Лизы ногой, после чего девушка упала, а сама Алина выбежала из аудитории разъярённой.\n\nЛука повернулся к Лизе и сказал с хитрой улыбкой:\n— как видишь, правда сама раскрылась.. удачи тебе.\n\nКсюша сидела с Ростиславом, находясь в полном шоке. девушка прокомментировала ситуацию:\n— первая врёт, вторая бешеная, и к кому из них нормально относиться? Полины вообще нет с нами, блин, ладно, лучше ресницы накрашу.\n\nРостислав сделал ей комплимент, порадовав её:\n— да ты и так красивая, Ксюш)\n\nдевочка улыбнулась и отложила тушь.\nупавшая с сидения Лиза поправила стул, и села обратно, лишь сказав:\n— больная.\n\nи Ластикс вбежал в аудиторию с очень неприятным видом, его сопроводил Романов:\n— его кто-то избил, незнакомый парень. разбирайтесь сами. \n\nу Дамира было избитое лицо, всё в крови и синяках, Ксюша подбежала к нему и аккуратно вывела из аудитории. Ростислав расстроился, как будто заревновал. Вандал лишь улыбнулась спокойно и продолжила слушать лекцию Григория Петровича, который на своего брата не обратил внимания. Ксюша увела Ластикса к медсестре.\n\nРостислав перешептался с Лизой на эмоциях:\n— ты попросила его так разукрасить?\n\nЛиза ответила с ухмылкой и отвернулась:\n— ну допустим.\n\nЛуку ничего не волновало, его волновало лишь то, как там Полина. парень отошел в туалет на перемене, где и увидел Лизу с Алиной, которые что-то нюхали, он впал в ярость, и начал отчитывать их:\n— ВЫ БОЛЬНЫЕ?\n\nАлина встала довольная и сказала:\n— я с Григорием Петровичем подружилась, а у этой связи хуй знает в какой пизде.\n\nЛука хотел их снова отчитать, как его вдруг ударили кулаком в лицо и вырубили, как и девочек. Лука проснулся раньше них, не понимая, что случилось, он выбежал в коридор. Руслан Николаевич увидел Алину и Лизу, которые вышли в коридор. он в ярости повёл их в свой кабинет:\n— ЭТО ЧТО ТАКОЕ?\n\nСева и Качалка общались о том, что случилось. Сева сказал Качалке:\n— как ты можешь называть их нормальными, когда их фотки в нижнем белье висят в кабинете директора, там всё разлито мёдом Давида, так еще и написано везде «astri». \n\nЛука подслушал их разговор, он был в шоке от услышанного, неужели Ярик ему так мстил, но за что? \nу двери кабинета Руслана Николаевича стояли Рина, Данил, Сандорик, Шэди и Онли. \n\nАлина и Лиза вышли с очень недовольными лицами и начали брать в руки швабры и все предметы для уборки. \nАлина ворчала недовольно:\n— всё из-за вас двоих, да вы два сапога пара!\n\n\nЛуке пришло уведомление:\n— я тебя убью бесследно, урод.\n\nпарень привык к такому, поэтому он просто положил телефон в карман. Сандорик сказал ему с улыбкой:\n— а я и Данил купили игры на стиме, поздравь нас)\n\nШэди перебил их своим острым языком:\n— а у меня деньги есть)\n\nРина спросила у Луки как он, узнала, что всё хорошо, и ответила тем же, и задалась вопросом о Ярике:\n— а он где? я ему так и не могу вернуть долг..\n\nЛука ответил девушке:\n— да не знаю где он.. кстати, Шэди, хватит уже деньгами родителей понтоваться, они тебе дали их подержать на секунды, тратятся то они.\n\nон холодно сказал Луке в ответ:\n— ну. деньги то их, но делаю что хочу я. ты поймёшь, на что способны они, где-то вечером.\n\nпарень ушел из коридора, пока Качалка объяснялся Севе:\n— я не хочу с ними конфликтов, они нейтральны ко мне, и я к ним.\n\nРостиславу позвонил Апофис, Ростик взял трубку:\n— да, привет, слушаю, как ты?\n\nАпофис сказал в трубку с мёртвым голосом:\n— не очень.. Гуфу приговорили 5 лет тюрьмы за поджог школы по статье.. это пиздец чувак.. всё сделал Ярик Астри, который заплатил и ушел.\n\nЛука услышал, что было сказано его другом в трубке, Ксюша и Ластикс вернулись из травмпункта, Ксюша спросила у ребят:\n— почему вы такие бледные?\n\nЛука упал и зажался в угол в слезах:\n— Гуфа посадили на 5 лет..\n\nШэди вернулся в этот момент и трюмфально объявил:\n— а я говорил, что деньги решают, ваш друг, точнее бывший оказался умнее.\n\nБогдан, Сандорик, Онли и Качалка потеряли лица от услышанного. Ксюша спросила у Ростика взволнованно, не зная что сказать:\n— это ваш друг?\n\nРостик поддакивая головой сказал:\n— да Ксюш..\n\nдевушка обняла его крепко и произнесла эти слова:\n— мне очень жаль...\n\nона прижалась к нему крепко. Лука зажег сигарету, кинул эту сигарету прямо в тело шэди, после чего он испугался и упал, поперхнув одежду, чуть не обжигая себя. он встал, и громко сказал:\n— всегда знал, аутист, больной фрик.\n\nГригорий Петрович увидел всю эту картину и постарался прекратить конфликт, но Шэди лишь ответил ему оскорблением:\n— подсос Луки, хах)\n\nсам же Лука показал и Григорию, и Шэди средний палец, уйдя разъярённым из универа в неизвестном направлении:\n— идите оба в жопу, мудаки.","status":"published"},{"season":1,"episode":3,"title":"ОПАСНЫЙ ДР 🫠 Я СТАНУ ПАПОЙ 😵‍💫 ВЕРНУЛ ДРУГА 😦 ГЛАЗАМИ ЛУКИ 🫨","desc":"Хитрый план против Лизы и Алины, день рождения Качалки, гендер-пати и шокирующий обморок Богдана.","content":"Всем привет, вот и долгожданный фанфик, думаю вы его давно ждали, попрошу его оценить и поставить реакций, сказать, как вам. Приятного чтения, друзья.\n\nЛука покинул универ, он ушел с лекций, повезло ему, что семинаров в тот день не было, и он мог просто уйти, у входа он закурил сигарету на нервах. Что будет с Гуфом? Почему Ярик его подставил?\nПочему не Луку, или на него самого нечего было копать? Парень был завален вопросами, на которые он был не в состоянии себе же ответить.\n\nОн докурил уже половину сигареты, как его коснулись незнакомые пальцы. Незнакомый ему парень с университета задал вопрос:\n— Чего тут один стоишь? Видел, как ты расстроенным выбежал, я тебя знаю. Немного слышал, в целом ты интересная личность. Да и такая же конченая как я. Поделись кстати со мной сигаретой.\n\nЛука молча достал сигарету и протянул её своему собеседнику. Парень представился, поблагодарив его:\n— Спасибо, я кстати Егор, правда у меня остался никнейм после нахождения а км, Зикипо. Представь себе, я недавно с какой то рыжей шлюхой из универа разругался, она какая-то агрессивная была, я и не выдержал, обосрал ей всю натуру.\n\nЛука был не удивлен, но он сохранял спокойствие частично. Он выразил свои чувства:\n— А, ты про Алину?! Только она у нас рыжая и агрессивная, есть ещё Адриана, но она моя бывшая, да и девочка она спокойная, недавно вернулась к нам. КАК ЖЕ МЕНЯ БЕСЯТ АЛИНА И ЛИЗА.\n\nЕгор Зикипо приложил руку к плечу Луки и покуривая, утешающе ответил:\n— Давай насолим этим солевухам. Думаешь я не знаю, что эти двое делают? У меня появилась идея, ректора нет, он вернётся через полчаса, у нас есть время для одного хитрого поступка, пойдем в универ, пока есть время.\n\nЛука последовал своего нового может быть друга, который отвёл в кабинет ректора, где лежали документы об отчислении Лизы. Они решили украсть их, чтобы подставить Лизу и Алину. Лука и Егор Зикипо заманили шумом Макса, который вахтер, и тот заглянул в кабинет ректора, где лежало его очень уж дорогое кольцо.\n\nЕгор Зикипо и Лука выскочили с документами в руках, включили тревогу по универу, а Романов уже успел увидеть Макса, и схватить. Он спросил с мертвым голосом у парней, которые притворились убегающими:\n— Он крал что-то? Что ты забыл внутри, А?\n\nГригорий Петрович, который проходил мимо, ответил Романову, только как коллеге, а не как брату:\n— Уважаемый коллега, он вечно засматривался на кольцо Руслана Николаевича, которое он снимает, когда выходит по делам, оно ему мешает, а этот балабол хотел его украсть. Отведите его туда, где находится Руслан Николаевич, нужно отчислить его за кражу.\n\nРоманов ответил согласием и открыл записи на камерах ректората с телефона, он спросил у Григория Петровича:\n— Это что за два человека в костюмах? Они взяли какие то костюмы, и украли документы со стола у ректора. Неужели это Лиза и Алина опять?\n\nГригорий Петрович сказал с грубым тоном:\n—Да, нужно решать уже наконец с этими двумя проказницами, достали они меня!\n\nЛука и Егор Зикипо свалили, пока другие не скопились у места нарушения, 26 летний охранник, который был у Романова с собой, пошел прямиком туда, где был Руслан Николаевич.\n\nЛука, находясь в туалете с Егором Зикипо, курил сигарету в кабинке, и смеясь, еле выдавил из себя слова:\n— Блять, я уже и врать начал, вот пиздец. А причиной моих переживаний является то, что посадили моего друга, Андрея, его кличка Гуф, Там за поджог нашей школы.\n\nСобеседник с угаром ответил Луке:\n— У вас и такое было? Тогда не переживай, смысл тебе нагружать себя из-за таких проблем, если у тебя происходят вещи и похуже.\n\nЛука молча кивнул головой и вышел с ним в коридор, где уже Алину и Лизу сильно отчитал сам ректор, но отчислилась только Лиза Вандал, она попрощалась с Лукой со своими последними словами:\n—Больше мы не увидимся. Удачи, но вы забыли о главном сюрпризе.\n\nВ универ забежали полицейские, которые вывели Силени и Сашу. Григорий Петрович шепнул Луке на ухо:\n—Эта Лиза узнала каким то образом, что они меня, тебя и еще других унижали тут. Он педофил, она с ним почему-то.\nРостислав и Ксюша, стоящие и наблюдающие за этим, даже не были в шоке, Ростислав знал об этом, но Саша называла его конфликтным человеком, смысла не было ей что-то объяснять. Ксюша сказала Ростиславу шепотом:\n— бля, между нами, они заслужили.\n\nРостислав улыбнулся девочке в знак согласия. Полиция рассчиталась с Романовым словами, и она ушла. Лиза Вандал тоже ушла под надзором Романова.\n\nАлина смотрела на Ростислава и Ксюшу с возмущением и её съедала ревность, поэтому она при всех решила поцеловать Ластикса и сказала ему:\n— спасибо за сегодняшнее свидание перед школой, любимый)\n\nРостиславу было как-то пофиг, Ластиксу только понравилось и он поцеловал Алину взаимно. Алина начала злиться и высказала Григорию Петровичу:\n— пока вы занимаетесь Лизой и другими, меня Ростислав и Ксюша солевухой называют и делают со мной ИИ стикеры, где у меня 10+ подбородков!\n\nГригорий Петрович выслушал Алину и спросил сначала:\n— если есть доказательства, я жду их у себя в кабинете. С Лизой и Максимом понятно, уволили и отчислили, но ты то куда с Ростиком? Потом разберемся с вами. А сейчас у вас не то что мой предмет, а английский.\n\nРебята пошли на лекцию, заняв свои места. В кабинете сидел парень, который наблюдал за всем происходящим. Он назвал имя:\n— Ростик, тебя снова обвиняют в чем то, так еще и отвергнутые девочки? Неужели мне пора с ними ебашиться?))\n\nКсюша просмеялась и спросила у Ростика:\n— это кто такой?\n\nРостислав не сдержал радость и обнял парня, сидящего у парты, это был Максим Хатеров, который запомнился всем своим юмором. Лука как только увидел его, тоже обнял.\nХатеров сказал Алине сразу:\n— не нужно обвинять моих друзей, я тебя прошу по хорошему.\n\nАлина ответила ему с эгоизмом:\n— так блять, я никого не слушаю, че тебя то буду)\n\nХатеров сказал ей ещё раз:\n— я попросил. Хорошо, будь как ты хочешь.\n\nАлина достала записку со своей парты, и показала её Луке и Ростиславу со злым лицом:\n— ваших рук дело?\n\nКачалка и Богдан в это время сидели, и общались друг с другом, обсуждая учебу. В записке было написано:\n\nНу что Алина, я вижу, что ты катишься по НАКЛОННОЙ, что ты решила вот так поступить с нами, а ведь я видел, что ты изменяла Ростику с каким то типом, мне его искренне жаль, и правильно сделал, что он бросил тебя, он найдет ту самую, а ты будешь гнить свои дни в этом университете, так как ты жалкое ничтожество, которое только и делает ужасные поступки, я хочу тебя заранее предупредить, эти записки пишет не Ростик, не Лука, не Гриша, и не кто либо другой из этого универа, эти записки пишет тот человек, которого ты в прошлом когда то либо обидела, и я не хочу прощать тебя и твои тупые поступки и я не учусь в вашем универе, я еще был наслышан, что Ростик когда-то раньше писал тебе любовные записки, но он уже никакие записки то уж и не пишет, и я еще знаю, что ты ненавидела многих девочек, особенно тех же Ксюшу МСФК, Литтл, Наину, и вообще можно долго перечислять, но пойми, ты же себе яму только роешь, и я советую как можно побыстрее тебе уйти с этого универа, либо сделаю так, что твоя жизнь превратится в ад, особенно я лишу тебя родительских прав, т.к. узнал, что тебе вообще насрать на детей, и даже не смей подкатывать к нормальным парням, ибо ты повторяешь судьбу некой Ники Джотик, хоть я её и не знаю, но не суть, ты просто по её дорожке идёшь и саморазрушаешься, задумайся Алина!\nс неуважением, твой тайный хейтер.\n\nАлина разрыдалась и кинула записку в Богдана и Качалку:\n—НА, ПОСМОТРИТЕ БЛЯТЬ, ТАЙНЫХ БЛЯДЕЙ В УНИВЕРЕ С ВАМИ МНЕ НЕ ХВАТАЛО ЕЩЕ.\n\nБогдан и Качалка прочитали, Ростислав сказал парням уверенно:\n—после меня она реально поехавшей стала. Мой выбор идёт в пользу другого человека, надеюсь не осуждаете меня.\n\nИрис сидела заплаканной, ждала начало лекции,чтобы она прошла быстро, её успокаивал Данил, который сел рядом, говорил:\n—мы постараемся доказать невиновность, ты понимаешь? Всё будет хорошо.\n\nОн обнял девушку, она была на нервах и поплакала ему в плече. Лука согласился с Ростиком:\n—Алину мне сейчас меньше жалко, чем Ирис. А ещё Полина в больнице лежит, мне нужно сегодня узнать, что с ней там.\n\nПарни согласились с ним полностью.\nКачалка предложил парням пойти на его день рождение в гости к ночи, на что они согласились. Ксюша спросила у Ростика:\n— можно с тобой? Мне просто нечего делать)\n\nРостислав приобнял девушку и дал добро:\n— конечно можно, Ксю)\n\nЗикипо покинул кабинет с фразой:\n— сорян, у меня свидание сегодня. Извиняйте.\n\nСева начал упрашивать:\n— а мне можно пойти?\n\nКачалка подколол Севу:\n— не меньше 10 слов в тостах, когда бухать будешь\n\nЛекция на удивление прошла спокойно. Приступаем ко дню рождению, Рита притащила туда йегермейстер, водку и пиво.\nКсюша сразу накинулась на пиво, взяла трубку на телефоне, пока Лука понимал, что телефон сел, а он должен был к Полине сходить.\nРостислав и Богдан покуривали вместе. В квартиру затолкали Алину какие-то парни, и начали кричать на всю квартиру:\n— ТЕБЯ ОТШИЛИ ЛАСТИКС И РОСТИК, ДЫРОЧКА СОЛЕВАЯ!\n\nИ так по 5 раз. Девушка подошла к Ростиславу и дала ему пощечину:\n— кабель.\nПосле чего она убежала в слезах.\n\nКсюша сбросила звонок и удивилась произошедшему:\n— Ростик, почему она тебя ударила?\n\nТе парни тоже вышли с квартиры, а не трезвый Ростик ничего не понимал.\n\nЛука бухал как не в себя, он в этот раз перебрал сильно, и вышло так, что он по пьяне станцевал с Адрианой, которая снова намекала ему на близость. Парень в последний момент сказал ей:\n— нет, у меня Полина. Мы просто танцевали под алко.\n\nАдриана ушла расстроенной в другую комнату рыдать. Луке было как-то посрать. В квартире буквально все были пьяные и курили, Рита лежала рядом с Григорием Петровичем, что ребята конечно же не поняли.\n\nЛука застукал их вместе в обнимку, после чего накричал:\n— ВЫ ВДВОЕМ ЕБАНУТЫЕ ВООБЩЕ?\n\nЛука кинул окурок сигареты прямо в Григория Петровича:\n— ты мне больше не друг. А ты бы помладше выбирала, но не как он помладше выбирает.\n\nВсе остальные в это время делали Качалке подарок, по отсчету, РАЗ, ДВА, ТРИ, они отправили по одному дорогущему НФТ.\n\nРостислав заорал, как вкопанный:\n— КАК ЖЕ СЕЙНА ЗАДЕЛО БЫ ЭТО, НФТ ШЛЮХА!\n\nЛуке пришло анонимное письмо по почте:\n— ты и твои друзья пожалеете об этом. Я обещаю, жди.\n\nВ квартиру зашла Полина, у которой был на руках тяжелый Добби, собака Луки в черных очках, он выпрыгнул и начал бегать по квартире, словно танцевал как все остальные.\n\nЛука поцеловал Полину пьяным в губы и начал тоскать за собой, но она его остановила:\n— ты в курсе, что сегодня не только др Огуза праздник) Где большой черный шарик с одним из двух цветов, гендер пати тоже не помешал бы. Думаю ты всё понял, Лука, поздравляю тебя, молодой папочка, у нас будет ребёнок)\n\nЛука поцеловал Полину в губы ещё раз, и поднял на руки с большой силой из-за пьяного состояния:\n— ВЫ СЛЫШАЛИ?МЫ БУДЕМ МАТЬ ЕГО РОДИТЕЛЯМИ! Ну и кто мне угрожал по почте, что я буду ждать плохие новости?\n\nДобби прыгнул на Качалку и начал его лизать.\nЛука закричал от смеха:\n— АХАХАХАХХА, ВОТ И МОЙ ПОДАРОК, Я ПРОСТО ПРО НФТ НЕ В КУРСЕ)\n\nБогдан открыл телефон, перед этим поздравил их, все ребята услышав про ребёнка, заорали:\n— ЮХУУУУ!\n\nНо Богдан после каких-то сообщений в телефоне просто получил какой-то сильный и не объяснимый шок, и упал прямо на пол.\nЛука побежал к нему и начал приводить в себя, но не получалось:\n— БОГДАН, ДРУЖИЩЕ, ОТКРОЙ ГЛАЗА! ПРОШУ ТЕБЯ, ДРУЖИЩЕ..\n\nОн перешёл к искусственному дыханию, но не выходило. Ксюша закричала:\n— ААААА! БЛЯТЬ, СУКА, ВЫЗОВИТЕ СКОРУЮ!\n\nЛука начал пускать слезы, понимая, что получив одну жизнь, он уже теряет другую.\nРебята вызвали скорую.\nСобака Луки инстинктивно начала скулить, ведь собаки чувствуют приближение смерти.\nКачалка, Ростислав, пришедший Киллов пытались привести его в чувства, но без успехов, не было понятно, жив ли он. Признаков не было.\n\nЛука открыл телефон Богдана, где была Миниблонда, целующая Романова или наоборот, отправитель без ника был и дополнил всё текстом:\n— сильно вы верите в себя, шайка Луки и Ростика.\n\nПолина была в ступоре. Ксюша прижалась к ней, а некоторые ребята просто сбежали с тусовки. Ребята ждали скорую. Апофис ворвался в квартиру полностью побитым и в порезах:\n— и мне нахуй скорую.. Меня кто-то зарезать пытался по дороге сука..\n\nПарень терял сознание, а ребята просто ждали чудо.","status":"published"},{"season":1,"episode":4,"title":"СМЕСТИЛИ ЗАВУЧА 😭 ПОПАЛ В КПЗ 😢 ПОДКИНУЛИ ДУРЬ И ОБОКРАЛИ 🥹 ГЛАЗАМИ ЛУКИ 🤬","desc":"Богдан в коме, Лука в КПЗ после драки за Полину, а Гриша оказывается 16-летним школьником и пропадает.","content":"Богдана увозят на скорой, Лука едет вместе с ним, он очень сильно просился в машину к врачам, причиной стал его приступ, который его мог убить, но ему вовремя оказали помощь. Минус: Богдан был без сознания даже в больнице.\n\nпока Лука навещал Богдана, он вспомнил про Апофиса, задумался, кто мог его порезать, и почему. в это время, он решил зайти к нему в палату, которую он уточнил у врачей, только была несостыковка. в этой палате никто не лежал на месте Апофиса. Лука не поверил, что Платон мог сбежать сам, поэтому направился к медсестрам и всё объяснил:\n— вашего пациента кто-то забрал через окно, можете хотя бы на 2 этаж ложить их? даже я в своё время сбегал спокойно.\n\nмедсестра чуть не сошла с ума, женщина громко спросил у него:\n— ВСМЫСЛЕ ЗАБРАЛИ?!\n\nона ворвалась в палату, где её ждала обычная лежанка для пациента, в добавок ещё и пустая, но за то хорошо убранная.\n\nЛука вернулся к Богдану в палату, взял его за руку, шепотом сказал для себя:\n— я отомщу этому человеку.\n\nпарню сообщили не лучшую новость, у Богдана была временная кома. он не умер, но и пока что не жив, если подумать. к нему навестить его пришла девочка со школы, Влада. она стояла прямо у него, и молчала.\nЛуке показалось это странным, девушка никогда почти не общалась с ним, лишь по учебе. они перекинулись взглядами, и парень быстро ускользнул с больницы, покуривая сигарету и прогуливаясь по улице пьяным и грустным. парню позвонили на телефон, это была Полина. Лука ожидал услышать хоть одну хорошую новость в столь ужасный день. но его надежда сменилась огорчением.\n— ало, всё в порядке милая? - спросил Лука.\n\nв ответ послышалось тихим голосом:\n— нас с Ксюшей кто-то преследует. мы идём прятаться в заброшку, до наших домов далеко, ещё и он звонит тоже куда-то... он увидел, что я звоню кому-то, и решил также сделать.\n\nголос Ксюши перебил пару:\n— быстрее, Полин!\n\nЛука поймал ближайшее такси за короткое время, выбросил сигарету в сторону и поехал прямо к заброшке, перекручивая ужасные исходы событий у себя в голове.\n\nехал он примерно минут 5, он написал Полине, не стал звонить, спросил где она, а та ответила, что они на 1 этаже с Ксюшей. Лука вышел с машины и мигом ворвался в здание. там он увидел парня, который что-то искал, на вид он был ужасным, усы неприятной формы, противный запах и маленько выросшая борода.\n— стоять! - крикнул Лука в его сторону.\nпарень посмотрел на Луку и посмотрел на него с такой неприязнью, будто ему помешали в чем-то:\n— кто ты?! и что тебе нужно?\n\nПолина и Ксюша вышли, Полина показала пальцем на него:\n— ЭТО ОН, ТАК Я ЕГО УЗНАЛА, ЭТО АНТОН ИЗМЕСТЬЕВ ИЗ ДРУГОЙ ГРУППЫ, КОТОРЫЙ ЛЕЗЕТ КО МНЕ УЖЕ В КАКОЙ РАЗ! Я НЕ БУДУ С ТОБОЙ ВСТРЕЧАТЬСЯ, МЫ УЖЕ 4 ГОДА ВМЕСТЕ С ЛУКОЙ!\n\nЛука не стал терпеть, или что-то говорить, он принялся за действия, и накинулся на парня кулаками, забивая ему лицо до крови. Ксюша попробовала его остановить и кричала:\n— ЛУКА, ОТПУСТИ ЕГО, ТЫ ЕГО УБЬЕШЬ!\n\nЛука на секунду остановился, но парень весь в крови проговорил с трудом:\n— она всё равно будет моей)\n\nЛука сорвался и ударил его ещё раз, доведя до потери сознания. он встал, но это длилось недолго, ворвалась полиция и скрутила его, парень этого не ожидал, видимо Атон звонил в полицию и успел им соврать:\n— не с места, вы арестованы.\nвы имеете право хранить молчание.\n\nЛука начал кричать Полине и Ксюше:\n— СКАЖИТЕ ГРИШЕ И РОСТИКУ!\n\n— заткнись. - пригрозился один из копов.\n\nПолина и Ксюша побежали хотя бы провожать его, но поехать за ним не смогли. Полина была на нервах, она не знала, что предпринять:\n— бля, что делать?\n\nКсюша посоветовала ей, пока было время:\n— звони Грише и Ростику!\n\nдевочки пытались дозвониться, но не получалось. Ксюша достала электронку, переживающе начала парить и придумала:\n— утром пойдём в универ, поговорим с Ростиком, другого выхода нет. пошли ко мне переночуем, я тебя одну оставлять не хочу.\nдевочки пошли ночевать у Ксюши. они хорошо поспали, хоть и с огромным стрессом, из-за проблем, ребёнок Луки и Полины казался меньшей проблемой.\nутром они быстрее пошли в универ, чтобы зайти в свой кабинет и поговорить с Ростиславом.\n\nРостислав в это время спорил с Алиной, которая сидела рядом с ним, Ксюша и Полина подслушали разговор, Ростислав кричал на неё:\n— тупая потаскуха, я тебе не отдам ребёнка, слышишь? ТЫ ЛИШИШЬСЯ ПРАВ НА НЕГО, ТУПАЯ СОЛЕВУХА! думала, что если притащишь меня в универ спать рядом с тобой за одним столиком, так сразу всё поменяется? ТЫ БЛЯТЬ С ЛАСТИКСОМ И КЕМ ТОЛЬКО НЕ ХОДИЛА.\n\nАлина прослезилась перед ним:\n— я с Ластиксом на самом деле не встречалась! я хотела тебя позлить, прости меня. \n\nРостислав не стал её слушать и перебил, устав от её объяснений:\n— ты уже достаточно показала, что ты из себя представляешь. ИДИ И СВОИМ 7 ПАРНЯМ НОТАЦИИ ЧИТАЙ. А МНЕ НРАВИТСЯ КСЮША, ЕСЛИ ТЫ НЕ В КУРСЕ!\n\nАлина встала в слезах и потопала к выходу, вместе с этим говоря ему последние слова:\n— я перехожу на домашнее обучение, а Давид улетает. прощай, Ростик. забирай мои права на ребёнка. ты молодец. удачи вам с Ксюшей. \n\nКсюша и Полина спрятались в другой части коридора, а то Алина поняла бы, что они всё слышали, да и Ростик тоже.\nПолина порадовалась за Ксюшу:\n— за то на тебя нормальные парни смотрят, не то что этот усатый таракан)\n\nКсюша вздохнула глубоко и улыбнулась:\n— а он правда неплохой, только давай через 3 минуты зайдём, а то он поймёт всё, что мы слышали. \n\nдевочки так и сделали, через 3 минуты зашли в кабинет, где сидел Ростислав и не подозревал, что девочки всё слышали. \n\nРостислав заметил, что на них лица нет, и они грустные, он решил уточнить, всё ли в порядке:\n— доброе утро девочки, всё нормально?\n\nКсюша была грустной и злой:\n— да нихуя не доброе, Луку вчера задержали за то, что он защищал Полинку от какого-то урода из другой группы, его потом скорая кстати забрала.\n\nРостислав поправил прическу нервничая, выбрасывая окурок потухшей сигареты в окно с первого этажа. он побледнел и окаменел:\n— всмысле забрали Луку? а за что?\n\nдевочки сели ему рассказывать всё, как есть. они говорили где-то минуты 5, после чего Ростислав ответил им, не задумываясь:\n— он поступил правильно, да.. усатый знатно постарался с подставой. нужно внести залог, давайте у Гриши возьмём, а то мне за ребенком ухаживать в основном за деньги приходится, Ксюша тоже финансово помогает мне.\n\nуже Гриша, а не привычный Григорий Петрович зашел в кабинет к ребятам. за ним зашла Влада, которая тихо села на заднее сидение и положила голову под руки, затыкая себе уши. Гришу провожал Никита Андреевич, который кричал как бешеная собака, которую погладили:\n— НАСЛАЖДАЙТЕСЬ, ВАШ ГРИША ТЕПЕРЬ СИДИТ С ВАМИ, ОН ТЕПЕРЬ ВАШ ДРУГ, ПУСТЬ ВАМ ВСЁ РАССКАЖЕТ.\n\nРостислав осмотрел лицо Гриши, он казался совсем другим, не таким как был, парень задался вопросом:\n— Гришка, ты побрил лицо? ты какой-то другой..\n\nГриша кинул портфель на сидение и сел с улыбкой:\n— да. я сфальсифицировал свои документы, из-за чего смог устроиться сначала завучем, а теперь тут, замом, правда моя работа закончилась, и не 20 мне. мне 16 лет. я простой школьник, который просто хорошо учился и зубрил.\n\nНикита Андреевич орал на него снова, без остановки:\n— ДА СКАЖИ СПАСИБО, ЧТО ТЫ ОТДЕЛАЛСЯ ШТРАФОМ, МАЛЕНЬКАЯ ЗМЕЯ, ТВОЁ МЕСТО В КОЛОНИИ ДЛЯ НЕСОВЕРШЕННОЛЕТНИХ. БЛАГОДАРИ МЕНЯ ЗА ТО, ЧТО ТЫ ПРОСТО СТАЛ СТУДЕНТОМ И ЭТИМ ОБРАЗОМ ОТБЫВАЕШЬ НАКАЗАНИЕ.\n\nКсюша лишилась дара речи, услышав всё это, девушка приподняла подбородок и затем лицо Гриши, спросив:\n— Гриш, зачем тебе это нужно было?\n\nНикита Андреевич добавил им в след:\n— пусть вам и объяснит всё, а я пошел работать, удачного вам дня.\n\nРостислав спародировал его слова и мимику:\n— а вам удасного хуйяяя))\n\nГриша заржал достал из под кармана айкос, закурил его и присел на своё новое место и дал ответ Ксюше:\n— я просто хотел что-то значить в вашей жизни, я добился своего, я хотел раскрыть всё как есть, но этот жирный и тупой зам Руслана Николаевича.. как же я его ненавижу. а всю вину на себя взял Максим Хатеров, поэтому я и в целости и сохранности тут.\nРостислав опустил голову с осознанием того, что их старый друг снова покинул их, но он ответил Грише:\n— я тебя осуждать не буду, если ты нам желал лучшего, то значит на тебя не за что сердиться)\n\nПолина и Ксюша кивнули, девочки согласились с парнем лицами, Полина даже похлопала руками по его плечам:\n— ты хороший парень, не нужно опускать голову из-за зама, который тебе знаком, как 5 твоих пальцев, вспомни его предвзятое отношение к Луке и как тот давал отпор. держись также.\n\nГриша обнял всех троих и успокоился, чуть не выранив слёзы. Качалка и Сева вошли в этот момент в кабинет, оба были какие-то разругавшиеся и не в настроении, Гриша дальше курил свой айкос и задавался вопросами:\n— че, посрались опять? подскажите, за кого болеть, или потом снова поменяются ваши стандарты и взаимоотношения? прям как моя должность.\n\nСева покачал головой и потом сказал ему в ответ с каким-то внутренным страхом:\n— я подумал, давай я сяду к тебе, только не напоминай.\n\nГриша кинул маленькую сигаретку, которая была уже непригодна для курения в айкосе, и кинул в лицо Севе, улыбнувшись:\n— не волнуйся, оно не горящее, как твоё пламенное сердце, полное предательства, подлости и гадости, сапожник гребанный. \n\nКачалка посмотрел на Гришу с гордостью и похвалил его, думая, что тот выбрал его сторону:\n— хоть кто-то понимает меня..\n\nСева тем временем чувствовал себя униженным, и сел на сидения.\nГриша кинул в Качалку взятую с пола сигаретку и попал ему прямо в щеку, она упала. Качалка подошел к нему и толкнул со всей силы, пытаясь дать отпор бешеному Грише:\n— ТЫ ЧЕ, ИЗ ЗА СВОЕЙ  ПРОЕБАННОЙ ДОЛЖНОСТИ РУКИ РАСПУСКАЕШЬ?\n\nГриша втащил ему как можно сильно, не удержав свои эмоции и последовал ответ тихим тоном:\n— нет, потому что ты просто выгодник, как и твой друг. всё, достали вы меня, я слышал разговор про Луку, и я вытащу его с КПЗ, я внесу залог, верну его обратно, не скучайте, сучки и мои три друга, ну и молчащая Влада, да Влада?\n\nВлада подняла голову, неужели кто-то обратил на неё внимание, кроме Богдана, который лежал в коме? девушка увидела, что все сидят для себя, подумала, что ей послышалось и она продолжила дремать у стола, думая только о спящем красавце, Богдане.\n\nКачалка прошептал себе под нос:\n— Гриша у меня ещё поплатится..\n\nв это время на семинар пришёл Данер, который тоже акцентировал внимание на их ссору:\n— ахахаххаха, опять эти в ссоре, ничего удивительного)\n\nтем временем у Луки в КПЗ был некий сюрприз, который его поджидал, попал он в КПЗ к Гуфу, которого он не ожидал увидеть.\n\n— Лука? что ты здесь забыл?) - задался вопросом Гуф, который уже не так уж давно там сидел.\n\n— парня избил, который к Полине лез, - ответил Лука.\n\n— понятно, что у вас там нового?\n\n Лука присел на корточки и продолжил рассказывать:\n— да всё хуево, Лизу выперли же, Ростик и Алина уже всё, он поладил с Ксюшей, она помогает ему с малышом, они его забрали к нему, Богдан в коме..\n\n— ВСМЫСЛЕ В КОМЕ, АХУЕТЬ. в другой камере кстати Сейн, Арминал и Хаффнер тусуются, они кстати не шумные, тут они себя адекватно ведут.\n\n— рад, но мне бы выбраться отсюда поскорее..\n\n— Лука, вот и твоё спасение идёт.\n\nэто был Гриша, и вместе с ним полицейские, а рядом с ними был какой-то мужчина, высокий, выглядел серьёзно, в деловой одежде, напоминал влиятельную шишку. Луке открыли камеру и ему велели:\n— выходи. залог внесли за твой выход, как и за твоего дружка. \n\nЛука вышел, и решил попрощаться с Гуфом:\n— я был рад с тобой увидеться, считай я пришёл на долгое посещение. надеюсь ещё встретимся.\n\n— пока Лука, я буду скучать..\n\nЛука, Гриша и этот мужчина вышли вместе с участка. мужчина представился уже вне здания:\n— Пётр, отец этого засранца.\n\n— приятно познакомиться, я Лука..\n\nпарень пожал ему руку. мужчина тоже, но он был злым, это читалось по его глазам, он продолжил говорить:\n— вы оба понимаете вообще, что творите? один бьёт кого попало, а второй целый год через мои связи фальсифицирует документы и нелегально работает на территории школы, а я думаю, что он учится, вам нормально парни? учитель и завуч в 16 лет, вот это вы придумали.\nЛука застыл, он не знал что сказать, Гриша тоже сгорал со стыда. Лука посмотрел сначала на Петра, потом на Гришу, и пробормотал:\n— Гриш, ты в своём уме?\n\nпарень молчал, он не знал, что говорить, он лишь постарался защитить друга:\n— пап, он не знал про это если что. он избил того парня, потому что тот домогался к его девушке.. не злись на него.\n\nПётр кивнул, сердито посмотрел на сына и ответил:\n— хорошо, Луку я ещё понимаю, но ты то куда? ты нормальный? дома тебя ждёт серьезный разговор, и ты будешь наказан. весь в мать пошел.\n\nГриша чуть ли не задохнулся в слезах, и убежал, отец пошел за ним и пытался догнать:\n— Гриша, стой! Гриша!\n\nпарень убежал быстро и далеко, отцу не удалось его догнать, но он сел в машину и поехал его искать, а Луке осталось лишь пойти в университет, чтобы понять, что там происходит.\n\nон заскочил на лекцию, которую вёл Дойз, он параллельно обучал ребят другим предметам, которые нужны были им. Лука зашел в кабинет и не поздоровался, он лишь сел рядом с Полиной и положил голову ей на плече, разговаривать на лекции нельзя было, ребята были очень рады.\n\nоткрылась дверь, вошел полицейский, Лука уже подумал, что начали искать Гришу, но его догадки были не оправданы. Ростислав и Ксюша тоже были рады его видеть, они поняли, кто помог Луке выбраться.\n\nполицейский с недобрым тоном попросил забрать студентов в участок:\n— здравствуйте, извиняюсь что отвлекаю вас от занятий, но у ваших студентов, у Анны и Егора нашли кое-что беловатое в шкафчиках. надеюсь вы поняли, о чем я. позвольте забрать их к себе в участок.\n\nЕгор встал и помахал руками:\n— да что вы несёте? у меня в шкафчике еда, как и у Ани, ну и пару тетрадей!\n\nАня встала и подтвердила его слова:\n— мы всегда вместе ходим на занятия, мы несём с собой одинаковые вещи и такое мы не трогаем. мы даже не курим, о чем вы вообще?\n\n— вот в участке вы это и докажете, — сказал полицейский, — встаньте и выйдите со мной.\n\nДойз не смог отказать полицейскому:\n— хорошо.. забирайте их.\n\nполицейский спросил у группы ребят:\n— я не удивлюсь, если это кто-то из вас охраннику Романову сегодня кредитов навешал и пианино в универ ему заказал.\n\nв кабинет зашел новый студент, который просто до этого не смог ходить на занятия, его зовут Тимофей. он представился, объяснил причины отсутствия и сел на своё место.\n\nполицейский забрал парочку и вышел вместе с ними.\nРуслан Николаевич зашел в кабинет, пока все отходили от этой ситуации, он уже принёс ещё одну новость, так еще и рядом с ним Егор Зикипо стоял, у него лицо как у Гриши было.\n\n— здравствуйте студенты. Гриша, уже ваш одногруппник.. пропал. его ищет отец, он подумал, что тот сбежал на занятия, но его здесь нет, вы не знаете, где он?\n\nвсе покачали головой, никто ничего не знал. Лука лишь сделал вид, что не был с ними, но он тоже не понял, куда побежал Гриша, у него ситуация была, как и у его отца.\n\nРуслан Николаевич опустил голову и сказал:\n— хорошо, я вас понял. Огуз, Сева, заходите в кабинет, учеба никто не отменял, а ты будешь заниматься уборкой университета всю неделю, за то что избил их. эти тоже молодцы, на весь туалет разбирались, не могли бы вы это сделать за университетом? мы чудом ту школу забыли, в которой случилось то, что случилось. мне сложно отойти, лично ваше мнение не знаю. \n\nОгуз и Сева недовольные сели на свои места, а Лука сделал объявление:\n— друзья, наш друг Богдан впал в кому, те кто смогут, давайте пойдём в больницу после занятий, навестим его.\n\nЕгор Зикипо лишь заикнулся:\n— ну я как бы универ убираю.. не выйдет, извиняй.\n\nРуслан Николаевич выпер его в коридор, и попрощался со всеми:\n— молодцы, что волнуетесь о своих одногруппниках, учиться не забывайте и себя вести правильно. я работать. хорошего вам дня.\n\nпрошло время лекции, Лука и Полина наконец-то смогли поцеловаться за стенами этого гнилого здания, а в больницу вместе с ними пошел новенький, Тимофей. парень успел с ними познакомиться. они навестили его, и встретили его мать.\nженщина поздоровалась с ребятами, она отличалась от того родителя, которого видел Лука днём, она была спокойная по характеру, и в этом моменте переживающая. \n— вы его друзья? спасибо, что пришли.. я так хочу верить в то, что это всё не так, и это не правда. я даже жалею, что отказывала ему в актерстве. \n\nЛука протянул ей пакет с продуктами, и дал ей в руки, а потом уже ответил ей спокойно:\n— проще будет сделать ему выбор самостоятельно, если вы ему это позволите, он будет сиять, находясь рядом с вами..\n\nженщина ответила ему:\n— да, ты прав. а это его девушка?\n\nПолина ответила матери Богдана:\n— нет, я девушка этого парня, я Полина, а он Лука, мы очень близкие друзья Богдана, он просто увидел неприятную картину, где его девушка стоит с другим. кстати, вот и Ростик мне пишет, что она перевелась.\nчего? ладно.. Богдану это бы не понравилось. а это Тимофей, новенький в нашей группе, он решил поддержать нас. Ростислав и Ксюша пришли бы, но у Ростислава дома дела серьёзные, не буду о них тут говорить.. (она имела ввиду ребёнка).\n\nв то же время, Ксюша и Ростислав были одни у него дома, ребёнок спал. они пили кофе и покуривали за столом. парень взял девушку за руку, между ними пробежала какая-то искра. \n\nКсюша сказала парню уверенно, но со страхом:\n— я слышала те слова, которые ты сказал Алине.. я рад, что ты мне доверяешь Ростик.. и я тебя тоже очень сильно люблю. \n\nпарень застыл, он не знал, что говорить, его переполняли страх и волнение одновременно. девушка подняла ему голову, и поцеловала его, этот поцелуй длился долго. \n\n\nв это же время, в универе Арсен бегал за Дашей, называя своей женой, но девушка его отшивала всё время:\n— ПОШЕЛ НАХУЙ!\n\nпарень продолжал всё время бегать за ней, но информатик Александр остановил его и попросил охрану вывести его с университета. Романов был напряжен при этом, ведь ему нужно было выплачивать долги.\n\nвернёмся к больнице, мама Богдана улыбалась, у неё чуть слезы не пошли:\n— спасибо ребят, что не забывайте о нем.. а эта девушка, которая изменила ему, она случайно не утром приходила? говорили, что брюнетка какая-то была здесь.\n\nЛука поднял голову и сказал ей уверенно:\n— нет, вы что! его бывшая  девушка блондинка, Мила, а приходила одна тихая и даже очень творческая девушка с нашей группы, Влада, она рисует очень красиво, правда я не понял, что она забыла тут, с ней не общается практически все.. странно, но я узнаю, если хотите.\n\nженщина успокоилась и выдохнула:\n— видимо он ей понравился? ладно, не буду себя грузить лишними мыслями. врачи ещё не знают, когда он очнется, шок у него был сильный.\n\nПолина взяла Луку за руку и похлопала Тимофея за плече:\n— так, мы должны пойти, рады были вас видеть,надеюсь он очнется скоро. удачи вам..\n\nженщина улыбнулась им и сказала тоже самое в ответ, друзья вышли из больницы и пара пошла своей дорогой, а Тимофей своей. Полина рассказала Луке:\n— в общем, мама в курсе о ребёнке, она отреагировала хорошо, давай пойдём ко мне в гости, она нас на ужин пригласила и заказала пиццу и роллы)\n\n— хоть одна хорошая новость, слава богу что ты со мной, я не знаю что бы без тебя делал, ещё и этот Антон..\n\nони поцеловались, девушка ответила ему:\n— спасибо что заступился.. я тоже очень люблю тебя, но нужно его наказать.\n\n— да, надо бы.. кстати, Гриша пропал, он после той ситуации поссорился с отцом, который и внёс залог за нас двоих, его тоже собирались задержать, но видимо папа этот, важная шишка города. он убежал, при нас. мы не знаем, где он, он его ищет.\n\nСерёжа Печенька позвонил Луке и Лука взял трубку, Сергей поделился тем, что его документ об опеке обжаловали, и Сергею придётся пожить либо под опекой отца Гриши, либо ехать в детский дом, Луку это напугало, он обещал что-то придумать.\n\nв то же время, Онли, Сандорик и Кранденвс застали Данила и Ирис целующихся за стенами университета, они были в ужасе. Кранденвс орнул:\n— бляя, бедный Гуф сука..\nОнли поделился с парнями новостью:\n— это не лучше. нас с Ритой обокрал Хорник, и то что кстати Лука посчитал её с Гришей парой, они просто друзья, они были пьяными блять. короче, я хз, как вернуть всё и найти хорника, там спиздили много денег. \n\nРоманов подслушал их разговор, он вмешался:\n— никому не говорите только, я и Хорник работали вместе, но он и меня кинул. теперь страдаете из-за этого как и вы, так и я. он заказал от моего имени пианино в универ, ещё и кредитов на моё имя взял много. если вы никому не скажете, я возмещу ущерб и вам. но вы должны мне помочь.\n\nСандорик и Онли посмотрели друг на друга, и в ту же секунду вырубили охранника, Кранденвс напугался: \"вы ебанутые!\" и сбежал куда подальше.\n\nПолине позвонили на телефон, это был номер Гриши. девушка взяла трубку:\n— ало, Гриша? ты вернулся домой? Всё в порядке?\n\nтам был голос женщины:\n— это мама Гриши, ты же его подруга, верно?\n\n— ну да..\n\nженщина плакала, это уже чётко было слышно в трубке:\n— Гриша пришёл ко мне домой, оставил записку и свой телефон без пароля, что нашел меня, оказывается нашел ключ под ковром и снова спрятал его там. я не знаю где его искать. вы знаете где он может быть? он после этого даже никому не писал.\n\n— нет, не знаю.. я его не видела сегодня в университете.\n\n— так он ещё и поступил в универ.. как же я скучаю по своему сыну..\n\n— мы обязательно его найдём и расскажем вам.\n\n— спасибо большое..\n\nЛука высказался после сброса звонка:\n—блять, этот папа походу зря гонит на мать. походу он не даёт ей видеться с ним. бедный Гриша, давай после ужина пойдём искать его везде тупо.\n\nдевушка кивнула и пошла с ним к себе. они шли по дороге. Ростик и Ксюша в это время лежали вместе в обнимку. Луке позвонили, парень снова взял трубку:\n— кто это?\n\n— Алина! Лука, помоги мне, кто-то выкупил всё, что подарил мне Ростик, это вы что-ли?\n\n— нет, не мы, Ростик щас дома, и он не владеет твоим имуществом даже, нет?\n\n— я не знаю, кто это из вас, но Ростику и Ксюше точно пизда. так и передай им.\n\nдевушка была какой-то заплаканной и злой, она сбросила звонок.\n\nЛука закричал:\n— КОГДА УЖЕ ОТ НАС ОТСТАНУТ, СУКА!","status":"published"},{"season":1,"episode":5,"title":"Скоро!","desc":"Скоро!","content":"Скоро!","status":"coming"}],"quotes":[{"t":"СОЛЕВАЯ ДАВАЛКА!","w":"Алина","e":"серия 1"},{"t":"это снова началось?","w":"Лука","e":"серия 1"},{"t":"я тебя убью бесследно, урод.","w":"анонимное сообщение","e":"серия 2"},{"t":"мне очень жаль...","w":"Ксюша","e":"серия 2"},{"t":"ВЫ СЛЫШАЛИ? МЫ БУДЕМ МАТЬ ЕГО РОДИТЕЛЯМИ!","w":"Лука","e":"серия 3"},{"t":"ты и твои друзья пожалеете об этом. Я обещаю, жди.","w":"анонимное письмо","e":"серия 3"},{"t":"она всё равно будет моей)","w":"Антон Изместьев","e":"серия 4"},{"t":"учитель и завуч в 16 лет, вот это вы придумали.","w":"Пётр, отец Гриши","e":"серия 4"},{"t":"КОГДА УЖЕ ОТ НАС ОТСТАНУТ, СУКА!","w":"Лука","e":"серия 4"}]}</script>
+<div class="msg" id="msg"></div>
+<footer>УГЛ — УНИВЕРСИТЕТ ГЛАЗАМИ ЛУКИ · ФАНФИК · СЕЗОН 1 · «НЕКОТОРЫХ ВОЗВРАЩЕНИЙ ЛУЧШЕ НЕ ЖДАТЬ»</footer>
+<div class="footer-tg"><a href="tg://resolve?domain=shglluka" class="tg-link">t.me/shglluka</a></div>
+
 <script>
-let DATA = JSON.parse(document.getElementById('ugl-data').textContent);
-const K_USERS='ugl_users', K_ROLES='ugl_roles';
-let user = null, curEp = null, qIdx = -1;
+var K_USERS='ugl_users', K_SERIES='ugl_series', K_ROLES='ugl_roles', K_ME='ugl_me';
+var user_=null, adminRole=null, currentEp=1;
 
-function saveData(){
-  let s = JSON.stringify(DATA);
-  s = s.replace(/</g,'\\u003c');
-  document.getElementById('ugl-data').textContent = s;
-}
+var QUOTES=[
+ ["СОЛЕВАЯ ДАВАЛКА! — А ТЫ ФЕЙКУХА БЛЯТЬ!","Алина и Лиза, драка у гаражей"],
+ ["да думаю стоит чувак, тебе то что по душе, это и выбирай","Лука — Богдану"],
+ ["а тебе идёт этот новый образ, не сразу заметил","Ростислав — Луке"],
+ ["от них можно всё что угодно ожидать","Ростислав о Романове и Григории Петровиче"],
+ ["это снова началось?","Лука, глядя в окно"]
+];
 
-function go(id){
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));
-  if(id==='home'||id==='season') document.getElementById(id==='home'?'nv-home':'nv-season').classList.add('active');
-  window.scrollTo(0,0);
-  if(id==='admin-panel'){ renderUsers(); refreshCode(); }
-}
-function goAuth(which){
-  go('home');
-  setTimeout(()=>{ document.getElementById(which==='reg'?'reg-u':'log-u').focus(); },60);
-}
-function users(){ try{return JSON.parse(localStorage.getItem(K_USERS))||[]}catch(e){return []} }
-function saveUsers(u){ localStorage.setItem(K_USERS, JSON.stringify(u)); }
+var S1 = "всем привет, друзья. я обещал вернуться, вернулся. начинаем всё по новой, фанфику давно пора было воскреснуть. проявите максимальный актив в виде реакций и комментариев, надеюсь мы все соскучились, погнали.\n\nэто было утро, 21 сентября. я спал, осеннее утро настало, солнечные лучи освещали мою комнату. меня разбудила Полина, которая стояла у моей кровати, ребёнок лежал с няней, которой является Рита. она живёт у меня с тех пор, как ухаживает за Илюшей. она кормит его молоком из бутылки, выдавленным яблоком и прочей жидкой и мягкой пищей. я так и не понял, кто вернулся в универ из школьного времени, ведь моё прошлое пока что школа, а не универ.\n—любимый, ты встаёшь? — услышал я, находясь в состоянии, когда у меня полуоткрытые глаза.\n\nя поднялся с кровати, и поцеловал Полину. это был день универа, до этого все дни обычно были одинаковыми, а сегодня он особенный. мы идём в универ, так ещё и будем учиться в одной программе с моей девушкой. я умылся, оделся, достал макияж Полины, и сделал себя какой-то штучкой чёрную обводку у своих глаз. Полина удивилась, ей понравилось, по её улыбке читаемо было это:\n—удивительно, но тебе это очень сильно идёт.\n\nРита, которая жила у нас, тоже с этим согласилась:\n— даа, ты вообще другой какой-то теперь, но тебе к лицу)\n\n— ну значит я идеально подобрал стиль, ладно, поднимаем попки и дуем в универ, щас там этот Гладенко всех соберёт, интересно, в начале тоже отчислят людей, как в прошлом году, или нет) — сказал я иронично.\n\nребёнка пришлось оставить соседу, а мы пошли в универ. Ростислав и Богдан встретили меня с улыбкой на лице, я их обнял, когда увидел, было светлое утро, приятное.\nпришло сообщение от неизвестного:\n— скоро встретимся.\n\nя подумал, что это кто-то угарает надо мной. я спросил у Ростика:\n— как ты там? как провел время?\n\n— да не очень.. я знаешь о чем подумал, дай ребёнка мне, я позабочусь о нем, не хочу, чтобы он без матери рос.. да и моя мама за ним приглядывать будет. если у него не будет матери, то ничего..\n\nБогдан с хорошим настроением ответил Ростику:\n— че ты, додумался наконец взяться за малыша?\n\n— та да.. он всё таки мой, нельзя так. — ответил Ростик с уверенностью.\n\nя сам пришел в хорошее настроение, Полина тоже, я ответил Ростику:\n— удобно будет сегодня ночью забрать его?\n\nРостик без колебаний ответил мне:\n— да без проблем)\n\nя ухмыльнулся, Богдан взял меня и потащил за гаражами покурить вдвоём. он излил мне душу:\n— мне чёт папа запрещает записаться к Руслану Николаевичу в актёрскую секцию, говорит не моё, как думаешь, может стоит делать так, как я хочу?\n\nя стрельнул у него сигарету и закурил, после сказал в ответ:\n— да думаю стоит чувак, тебе то что по душе, это и выбирай, ты конечно станешь будущим дипломатом, но актёром тоже не плохо будет)\n\nБогдан толкнул меня с легка:\n— ну ты и шутник, Лука)\n\nмы курили вместе, пока не заметили интересную картину.\n\n— СОЛЕВАЯ ДАВАЛКА! — прозвучал крик рядом, знакомый голос девушки.\n\n— А ТЫ ФЕЙКУХА БЛЯТЬ, — кричал в ответ ещё один знакомый голос.\n\nБогдан выглянул вместе со мной, не ожидая такого:\n— это что, Алина и Лиза Вандал дерутся? пошли посмотрим..\n\nмы приблизились к ним, девушки драли друг друга за волосы и применяли друг на друга силу.\n\n— КУРИЦА, ТЕБЯ ДАВИД НЕ БУДЕТ ПРОЩАТЬ, ОН ТЕБЯ ЗА БАНКУ МЁДА ПРОДАСТ! — кричала Алина, вдираясь в её чёрные волосы.\n\n— А У ТЕБЯ БЫЛО ДОХУЯ ПАРНЕЙ, И ЧЕ? — та тоже сопротивлялась, ударяя её.\n\nБогдан крикнул мне:\n— давай остановим их, пока не прикончили друг друга!\n\nя еле сказал с трудом:\n— Бодя, они девочки.\n\nнас спасла Ксюша Мсфк, которая вышла покурить, и взяла с собой Полину, они оказывается подружились, что меня порадовало. Ростислав тоже с ними стоял, в одной компании. Ксюша разняла девочек, оттолкнув их друг от друга и прекратив долгую драку. Алина встала, я постарался её успокоить, взяв за руки:\n— Алинка, ты не поранилась?\n\nдевушка толкнула меня на эмоциях:\n— ЛУКА, ОТВАЛИ ОТ МЕНЯ!\n\nона убежала ко входу, Лиза ушла с другой стороны.\n— вот тебе и начало учебного дня блять, — сказал Ростислав, — вернулись сразу обе.\n\nКсюша Мсфк закурила сигарету и просмеялась:\n— бля, и обе с приветом вернулись, они перенюхали всё лето, а я вот пиво пила, и переживала за то, что школу закрыли, но за то нам обеспечили учёбу тут, главное не проебать её и не отчислиться..\n\nПолина согласилась с ней:\n— дааа.. а то в те годы мы настрадались, слава богу мы ещё живы, короче, погнали лучше на лекцию, а, перед этим же мы ещё должны Руслана Николаевича послушать, побежали!\n\nБогдан попрощался:\n— так, я с Милой (миниблондой) увижусь, я обещал ей вместе постоять в это время, ждите на лекции)\n\nя, Ростислав, Полина и Ксюша Мсфк пошли вместе ко входу, Богдан побежал к Миле.\n\nРуслан Николаевич начинал свою речь:\n— всех приветствую, я так понимаю, после удачных летних каникул, у нас есть уже несколько студентов, которые перевелись, это Роза, Даник, Коля (Сейн), который отправлен в диспансер и Егор (Флемса). также у нас сидит в тюрьме Хаффнер, за благие, но за нарушаемые дела.\n\nя увидел Лизу в компании незнакомого мне парня, подумав, что он и писал мне те странные сообщения. они держались за руки, я уже понял, что это её первый парень.\n\nРостислав для меня неожиданно попросил дать ему сигарету:\n— дай одну по братски.\n\nя у него спросил с удивлением:\n— Ростик, ты курить начал?\n\nпарень кивнул головой и ответил мне, подняв её:\n— да, тяжело после неё и её поступков. мы разошлись на ужасной ноте.\n\nя понимал его и его состояние, так что протянул ему сигарету и зажигалку, зная что её тоже у него не будет. он закурил и продолжил слушать Руслана Николаевича.\n\nРостислав шепнул мне тихо:\n— а тебе идёт этот новый образ, не сразу заметил)\n\n— пасиба, — ответил я шёпотом.\n\nРуслан Николаевич произнёс коронные слова:\n— и заместителем моей должности в этом году будет Григорий Петрович, он заслужил.\n\nНикита Андреевич смотрел на них с уничтоженным лицом. Григорий Петрович вышел к Руслану Николаевичу и пожал ему руку:\n— спасибо большое за доверие, обещаю не подводить вас, Руслан Николаевич.\n\nНикита Андреевич сказал ему:\n— поздравляю вас!\n\nпо его лицу читалось, что он был не рад, это я увидел и на лицах Алины и Лизы Вандал.\nРостик сказал мне с улыбкой:\n— они сделали мой день, убрали этого сталкера Алины, и поставили моего друга! смотри, это Гуф и Ирис стоят, они че, помирились?\n\nлекции объявили открытыми, мы пошли на свою лекцию, и пока Григорий Петрович нам рассказывал о предмете, мы переговаривались.\n\nя сел с Егором, правда Аня на меня косо смотрела, она села рядом с Настей, бывшей Егора. сзади нас присели Ростик и Качалка, справа Богдан и Мила, справа сзади Полина и Ксюша, уже сзади них Аня и Настя.\n\nГригорий Петрович увидел что-то у Алины на столе, там был какой-то пакет.\n— Алиночка, это что?! ОБЪЯСНИ МНЕ!\n\nона разрыдалась со словами:\n— это всё Лиза, проститутка, курица, давалка, дырка!\nдевушка выбежала с кабинета, а Лиза и её парень остались довольными.\n\nГригорий Петрович сказал Лизе:\n— Елизавета, ты и Алина мне не очень нравитесь по вашим поведениям уже с первого дня. после лекции ко мне зайдёте, будем решать, и вы молодой человек тоже, ваше имя я пока не знаю.\n\nКачалка обратился к нам сзади:\n— у нас уже дурь толкают в универе?\n\nРостислав засмеялся от его слов:\n— ты мою бывшую не знаешь что ли?\n\nЛиза Вандал и её парень вышли с лекции, оставив нас.\nРостик позвал Ксюшу:\n— псс! го после лекций групповое задание сделаем вместе, ты, я, Лука и Полина.\n\nКсюша кивнула головой:\n— окей, к вечеру давайте как раз.\n\nГригорий Петрович закончил лекцию и вышел недовольным. выйдя в коридор, он испарился, мы тоже вышли в коридор.\nздание охранял знакомое нам лицо, это был.. ОЛЕГ РОМАНОВ? он стоял и общался с Данером и Григорием Петровичем.\n\nЛиза и Алина быстро проскочили мимо него, и ушли в кабинет, чтобы выяснить, что случилось, ожидая Григория Петровича. Никита Андреевич был расстроен, но ничего не мог поделать.\n\nя, Ростик, Полина и Ксюша вышли с универа с другой стороны.\nмы с Ростиком и Полиной поехали в наш дом, взяв Риту, чтобы забрать малыша. мы успешно приехали и отдали ему его.\nя провожал Ростика, выйдя с ним в одиночку на улицу, он выносил с собой ребёнка, я спросил у него:\n— бля, Романов вернулся, какой же ужас.. думаешь он и Григорий Петрович будут нас трогать теперь?\n\nРостик закурил и сказал с трудом, понимая проблему:\n— от них можно всё что угодно ожидать.\n\nмы увидели Ластикса, который лупил Качалку и Киллова у подъезда Ростика:\n— че вы к Алине липли общаться, а? о, этот после Алины на Ксюшу переключился, про тебя я тоже знаю, ты же бывший Алины, лучше бы с Розой встречался)\n\nРостик дал мне ребёнка в руки, и ударил его в лицо:\n— че ты ляпнул, козел?\n\nя взял ребёнка в руки, который заплакал от шума, попросив их замолчать:\n— он плачет, сука, прекращайте!\n\nя его укачивал на руках, в то время как Ластикс ударил Ростика в лицо, он упал без сознания на асфальт, к счастью не ударился, Ластикс убежал после этого, испугавшись, что убил его:\n— сука...\nКиллов и Качалка были в синяках. спустилась женщина, которая сказала:\n— Ростик, сынок, что с тобой?! а это мой внук?\n\nя ответил ей:\n— да, он.. возьмите его, а мы Ростика поднимем в квартиру, это подонок из нашего универа его отключил.. ну же, помогайте, балваны!\n\nКачалка и Киллов помогли мне поднять его, и привести в сознание уже у него дома. Качалка начал рассказывать нам:\n— этот Дамир сегодня не в духе, он больной, в прошлом году оскорблял мою семью, просто шизофреник.\n\nКиллов ответил ему со смехом:\n— хахааа, блин, ты не в курсе, что Романов ещё вернулся в универ охранником работать? А?\n\nКачалка побледнел:\n— не знал..\n\nмама Ростика угостила нас:\n— мальчики, выпейте лимонада, я пирожное достану.\n\nКиллов ответил ей:\n— не стоит, не надо.. мы скоро уйдём..\n\nРостик открыл глаза и заговорил, ребёнок уже лежал на диване:\n— а? я живой? я этого Дамира завтра не оставлю в покое.\n\nего мама сказала ему:\n— смотри только потом в ментовку не попади, осторожней.\n\nя улыбнулся Ростику и попрощался:\n— рад, что ты пришёл в себя, пошли со мной, балбесы. а то вы в ещё одну проблему попадёте, спасать вас некому будет блин.\n\nпарни последовали за мной, Ростик попрощался с нами, как и его мама. Ластикс курил у подъезда, и начал типа извиняться:\n— ну я же не знал, что он выключится, блять\n\nя не обратил внимания, Киллов дал ему по морде и повалил, после чего мы убежали, он там заныл. я взял свою сигарету и закурил её, после чего проводил парней до их домов.\n— спасибо Лука, — слышал я от них, доводя до домов.\n\nя поднялся к себе домой, там меня встретила Ксюша Мсфк, но почему она была одна там?\nона сказала мне разволновавшись:\n— ты только не переживай, Полина уехала в больницу, у неё заболел живот и её начало тошнить.. впустят нас туда только завтра, так что смысла ехать туда нет. я решила остаться у вас с её разрешением.. а где Ростик?\n\n— да ему тоже хреново стало, он дома остался, ребёнок тоже у него..\n\nКсюша запереживала:\n— блин, я помогу ему там, короче, я погнала к нему, дай его адрес записать..\n\nя дал ей адрес Ростика, она обулась и выбежала из квартиры, я остался наедине с собакой.\n\nко мне домой постучались, я подумал, может это Ксюша вернулась?\nя попивая сок, открыл дверь, там стояли Богдан и Мила.\nМила рассказала тихо, чтобы не поднять на шум соседей:\n— у тебя во дворе валяются две девочки и два парня, один значительно старше всех троих, это походу наш бывший завуч со школы..\n\nБогдан был на нервах и курил:\n— это Алина, Лиза, её парень и Никита Андреевич, избитые и под чем-то.. их подвела какая-то тачка к твоему двору, когда мы проходили мимо..\n\nя выглянул в окно, там действительно лежали они.\n— это снова началось?";
 
-function register(){
-  const u=document.getElementById('reg-u').value.trim(), p=document.getElementById('reg-p').value.trim();
-  if(!u||!p){ alert('Заполните логин и пароль'); return; }
-  const list=users();
-  if(list.find(x=>x.login.toLowerCase()===u.toLowerCase())){ alert('Такой логин уже занят'); return; }
-  list.push({login:u, pass:p, role:'читатель', likes:[]});
-  saveUsers(list); setUser(list.find(x=>x.login.toLowerCase()===u.toLowerCase()));
-  document.getElementById('reg-u').value=''; document.getElementById('reg-p').value='';
-  alert('Готово! Вы зарегистрированы и вошли.');
-}
-function login(){
-  const u=document.getElementById('log-u').value.trim(), p=document.getElementById('log-p').value.trim();
-  const found=users().find(x=>x.login===u && x.pass===p);
-  if(!found){ alert('Неверный логин или пароль'); return; }
-  setUser(found);
-}
-function setUser(x){ user=x; updateHeader(); go('home'); if(curEp) renderLike(); updateStatus(); }
-function logout(){ user=null; updateHeader(); renderLike(); }
-function updateHeader(){
-  const on = !!user;
-  document.getElementById('userchip').style.display = on?'inline-block':'none';
-  document.getElementById('btn-reg').style.display = on?'none':'inline-block';
-  document.getElementById('btn-login').style.display = on?'none':'inline-block';
-  if(on) document.getElementById('uname').textContent = user.login;
+function defaults(){
+  return [
+    {season:1, ep:1, title:"НАКАЧАЛИ ДЕВОЧЕК 😳 НЕОЖИДАННОЕ ВОЗВРАЩЕНИЕ 🫥 СМЕНИЛ СТИЛЬ 😦 ГЛАЗАМИ ЛУКИ 🤑", desc:"Первый день в универе: драка Алины и Лизы, возвращение Романова и странные сообщения от незнакомца.", content:S1, status:"published"},
+    {season:1, ep:2, title:"Название уточняется", desc:"Серия готовится к публикации. Следите за обновлениями.", content:"", status:"soon"},
+    {season:1, ep:3, title:"Название уточняется", desc:"Серия готовится к публикации. Следите за обновлениями.", content:"", status:"soon"},
+    {season:1, ep:4, title:"Название уточняется", desc:"Серия готовится к публикации. Следите за обновлениями.", content:"", status:"soon"}
+  ];
 }
 
-function renderSeries(){
-  const g=document.getElementById('grid'); g.innerHTML='';
-  DATA.series.slice().sort((a,b)=>a.episode-b.episode).forEach(s=>{
-    const pub = s.status==='published';
-    const likes = user && (user.likes||[]).includes(s.episode) ? 1 : totalLikes(s.episode);
-    const c=document.createElement('div'); c.className='card';
-    c.innerHTML = '<div class="ck">сезон '+s.season+' · серия '+s.episode+(pub?'':' · <span class="badge">скоро</span>')+(pub?' · <span class="badge live">вышла</span>':'')+'</div>'
-      +'<h3>'+esc(s.title)+'</h3><p>'+esc(s.desc)+'</p>'
-      +(pub?'<button class="btn lime" onclick="openSeries('+s.episode+')">Читать ↗</button>':'<span class="badge">скоро</span>');
-    g.appendChild(c);
+function load(k,d){ try{ var v=JSON.parse(localStorage.getItem(k)); return v===null?d:v; }catch(e){ return d; } }
+function save(k,v){ localStorage.setItem(k, JSON.stringify(v)); }
+
+function init(){
+  var roles=load(K_ROLES,null);
+  if(!roles || !roles.dev || !roles.creator) { roles={dev:"smw123", creator:"owner34fg"}; save(K_ROLES,roles); }
+  var series=load(K_SERIES,null);
+  if(!series || !series.length){ series=defaults(); save(K_SERIES,series); }
+  var me=load(K_ME,null); if(me) user_=me;
+  renderGrid(); renderStatus(); renderUsers(); refreshCode(); showQuote(); applyUser(); go('home');
+}
+
+function msg(t){ var m=document.getElementById('msg'); m.textContent=t; m.style.display='block'; clearTimeout(m._t); m._t=setTimeout(function(){m.style.display='none';},2600); }
+
+function user(){ return !!user_; }
+function goAuth(tab){ go('home'); var s=document.getElementById('authSec'); if(s){ s.scrollIntoView({behavior:'smooth'}); } var el=document.getElementById(tab==='login'?'logUser':'regUser'); if(el){ setTimeout(function(){ el.focus(); }, 450); } }
+function go(p){ document.querySelectorAll('.page').forEach(function(e){e.classList.remove('on');}); document.getElementById('page-'+p).classList.add('on'); document.querySelectorAll('nav a').forEach(function(a){a.classList.toggle('on', a.dataset.nav===p);}); window.scrollTo(0,0); if(p==='admin') refreshCode(); }
+function doLogout(){ user_=null; save(K_ME,null); applyUser(); go('home'); msg('Вы вышли из аккаунта'); }
+function applyUser(){ var c=document.getElementById('userChip'); var b=document.getElementById('authBtn'); var r=document.getElementById('regBtn'); if(user_ && r){ r.style.display='none'; } else if(r){ r.style.display='inline-block'; }
+  if(user_){ c.style.display='flex'; document.getElementById('userName').textContent=user_.name; document.getElementById('userRole').textContent=user_.role; b.textContent='Выйти'; }
+  else{ c.style.display='none'; b.textContent='Войти'; }
+}
+document.querySelectorAll('nav a').forEach(function(a){ a.addEventListener('click',function(e){e.preventDefault(); go(a.dataset.nav);}); });
+
+function doRegister(){
+  var n=document.getElementById('regUser').value.trim(), p=document.getElementById('regPass').value.trim();
+  if(!n||!p) return msg('Заполни оба поля');
+  var u=load(K_USERS,[]);
+  if(u.some(function(x){return x.name===n;})) return msg('Такой логин уже занят');
+  u.push({name:n, pass:p, role:'читатель', likes:{}});
+  save(K_USERS,u); renderUsers(); renderStatus(); msg('Регистрация успешна, теперь войди'); go('home');
+}
+function doLogin(){
+  var n=document.getElementById('logUser').value.trim(), p=document.getElementById('logPass').value.trim();
+  var u=load(K_USERS,[]).find(function(x){return x.name===n && x.pass===p;});
+  if(!u) return msg('Неверный логин или пароль');
+  user_={name:u.name, role:u.role}; save(K_ME,user_); applyUser(); go('home'); msg('Вошёл как '+u.name);
+}
+function myLikes(){ var u=load(K_USERS,[]).find(function(x){return x.name===(user_&&user_.name);}); return u?u.likes:{}; }
+
+function renderGrid(){
+  var s=load(K_SERIES,[]), g=document.getElementById('seriesGrid'); g.innerHTML='';
+  s.forEach(function(e){
+    var d=document.createElement('div'); d.className='card';
+    d.innerHTML='<span class="tag">сезон '+e.season+' · серия '+e.ep+'</span><h3>'+esc(e.title)+'</h3><p>'+esc(e.desc)+'</p>'+(e.status==='published'?'<button class="btn-lime" style="align-self:flex-start;" onclick="openSeries('+e.ep+')">Читать серию</button>':'<span class="soon">скоро</span>');
+    g.appendChild(d);
   });
 }
-function totalLikes(ep){ return users().filter(u=>(u.likes||[]).includes(ep)).length; }
-function esc(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function renderStatus(){
+  var s=load(K_SERIES,[]).filter(function(e){return e.status==='published';});
+  document.getElementById('stPublished').textContent=s.length+' ИЗ '+load(K_SERIES,[]).length;
+  document.getElementById('stReaders').textContent=load(K_USERS,[]).length;
+  document.getElementById('stLast').textContent=s.length? ('СЕРИЯ '+s[s.length-1].ep) : '—';
+}
 
 function openSeries(ep){
-  const s = DATA.series.find(x=>x.episode===ep);
-  if(!s || s.status!=='published') return;
-  curEp = ep;
-  document.getElementById('r-kick').textContent='сезон '+s.season+' · серия '+s.episode;
-  document.getElementById('r-title').textContent = s.title;
-  document.getElementById('r-body').textContent = s.content;
-  renderLike();
+  var e=load(K_SERIES,[]).find(function(x){return x.ep===ep;});
+  if(!e || e.status!=='published') return msg('Серия ещё не опубликована');
+  currentEp=ep;
+  document.getElementById('readerTag').textContent='сезон '+e.season+' · серия '+e.ep;
+  document.getElementById('readerTitle').textContent=e.title;
+  document.getElementById('readerText').textContent=e.content;
+  var likes=myLikes(), cnt=load('ugl_likes_'+ep,0), mine=likes[ep]?true:false;
+  if(mine && !localStorage.getItem('ugl_counted_'+ep+'_'+user_.name)){ cnt++; save('ugl_likes_'+ep,cnt); }
+  document.getElementById('likeCount').textContent=cnt;
+  var b=document.getElementById('likeBtn'); b.classList.toggle('on',mine);
+  b.innerHTML=(mine?'🔥 Ты лайкнул · ':'🔥 Нравится · ')+'<span id="likeCount">'+cnt+'</span>';
   go('reader');
 }
-function renderLike(){
-  const b=document.getElementById('like-btn');
-  const on = user && (user.likes||[]).includes(curEp);
-  b.classList.toggle('on', !!on);
-  b.textContent = (on?'🔥 Нравится':'🔥 Нравится')+' · '+totalLikes(curEp||0);
-}
 function toggleLike(){
-  if(!user){ alert('Чтобы ставить реакции, войдите или зарегистрируйтесь'); goAuth('login'); return; }
-  if(!curEp) return;
-  user.likes = user.likes||[];
-  const i = user.likes.indexOf(curEp);
-  if(i>=0) user.likes.splice(i,1); else user.likes.push(curEp);
-  const list=users(); const idx=list.findIndex(x=>x.login===user.login);
-  if(idx>=0){ list[idx]=user; saveUsers(list); }
-  renderLike(); updateStatus();
+  if(!user_) { msg('Сначала войди в аккаунт'); go('auth' in window?'home':'home'); return; }
+  var u=load(K_USERS,[]).find(function(x){return x.name===user_.name;});
+  var cnt=load('ugl_likes_'+currentEp,0), mine=u.likes&&u.likes[currentEp];
+  if(mine){ delete u.likes[currentEp]; cnt=Math.max(0,cnt-1); } else { u.likes[currentEp]=1; cnt++; }
+  save(K_USERS,load(K_USERS,[]).map(function(x){return x.name===u.name?u:x;}));
+  save('ugl_likes_'+currentEp,cnt);
+  var b=document.getElementById('likeBtn'); b.classList.toggle('on',!mine);
+  b.innerHTML=(u.likes[currentEp]?'🔥 Ты лайкнул · ':'🔥 Нравится · ')+'<span id="likeCount">'+cnt+'</span>';
 }
 
-function nextQuote(){
-  qIdx = (qIdx+1) % DATA.quotes.length;
-  const q = DATA.quotes[qIdx];
-  document.getElementById('q-text').textContent = '«'+q.t+'»';
-  document.getElementById('q-who').textContent = '// '+q.w+' · '+q.e;
-}
+function showQuote(){ var q=QUOTES[Math.floor(Math.random()*QUOTES.length)]; document.getElementById('quoteText').textContent='«'+q[0]+'»'; document.getElementById('quoteWho').textContent='— '+q[1]; }
 
-function updateStatus(){
-  const pub = DATA.series.filter(s=>s.status==='published');
-  document.getElementById('st-series').textContent = pub.length;
-  const last = pub.length? pub[pub.length-1] : null;
-  document.getElementById('st-last').textContent = last? (last.season+'×'+last.episode) : '—';
-  document.getElementById('st-readers').textContent = users().length || '—';
+/* ADMIN */
+function tryAdmin(){
+  var p=document.getElementById('adminPass').value.trim();
+  var r=load(K_ROLES,{dev:'smw123',creator:'owner34fg'});
+  if(p===r.dev){ adminRole='Разработчик'; document.getElementById('tabRoles').style.display='inline-block'; }
+  else if(p===r.creator){ adminRole='Создатель'; document.getElementById('tabRoles').style.display='none'; }
+  else return msg('Неверный пароль роли');
+  document.getElementById('adminRoleTag').textContent='// роль: '+adminRole;
+  document.getElementById('adminPass').value='';
+  loadRolesForm(); go('admin'); msg('Добро пожаловать в панель');
 }
+function adminLogout(){ adminRole=null; go('home'); msg('Вы вышли из панели'); }
+function adminTab(id,btn){ document.querySelectorAll('.tab-pane').forEach(function(e){e.classList.remove('on');}); document.getElementById('pane-'+id).classList.add('on'); document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('on');}); btn.classList.add('on'); }
 
-/* ---------- ADMIN ---------- */
-function roles(){
-  let r; try{ r=JSON.parse(localStorage.getItem(K_ROLES)); }catch(e){ r=null; }
-  if(!r || !r.dev || !r.creator){ r={dev:'smw123', creator:'owner34fg'}; localStorage.setItem(K_ROLES, JSON.stringify(r)); }
-  return r;
-}
-let admRole=null;
-function admLogin(){
-  const p=document.getElementById('adm-p').value.trim(), r=roles();
-  if(p===r.dev){ admRole='dev'; } else if(p===r.creator){ admRole='creator'; }
-  else { alert('Неверный пароль роли'); return; }
-  document.getElementById('adm-p').value='';
-  document.getElementById('tab-roles').style.display = admRole==='dev'?'inline-block':'none';
-  document.getElementById('role-dev').value=r.dev;
-  document.getElementById('role-creator').value=r.creator;
-  go('admin-panel');
-}
-function admLogout(){ admRole=null; go('home'); }
-function tab(name, btn){
-  document.querySelectorAll('.pane').forEach(p=>p.classList.remove('active'));
-  document.getElementById('pane-'+name).classList.add('active');
-  document.querySelectorAll('.tabs .tab').forEach(t=>t.classList.remove('active'));
-  if(btn) btn.classList.add('active');
-  if(name==='users') renderUsers();
-  if(name==='code') refreshCode();
+function loadForEdit(){
+  var n=prompt('Номер серии для правки (1-4):'); if(!n) return;
+  var e=load(K_SERIES,[]).find(function(x){return x.ep==n;});
+  if(!e) return msg('Серия не найдена');
+  document.getElementById('edSeason').value=e.season; document.getElementById('edEp').value=e.ep;
+  document.getElementById('edTitle').value=e.title; document.getElementById('edDesc').value=e.desc;
+  document.getElementById('edContent').value=e.content; document.getElementById('edStatus').value=e.status;
+  msg('Серия '+n+' загружена в редактор');
 }
 function saveSeries(){
-  const season=parseInt(document.getElementById('ed-season').value)||1;
-  const episode=parseInt(document.getElementById('ed-episode').value);
-  const title=document.getElementById('ed-title').value.trim();
-  const desc=document.getElementById('ed-desc').value.trim();
-  const content=document.getElementById('ed-content').value;
-  const status=document.getElementById('ed-status').value;
-  if(!episode||!title){ alert('Укажите номер серии и название'); return; }
-  const ex = DATA.series.find(x=>x.episode===episode);
-  if(ex){ Object.assign(ex,{season,title,desc,content,status}); }
-  else { DATA.series.push({season,episode,title,desc,content,status}); }
-  DATA.series.sort((a,b)=>a.episode-b.episode);
-  saveData(); renderSeries(); updateStatus();
-  alert('Серия '+episode+' сохранена и вшита в файл — не забудьте скачать обновлённый файл во вкладке «Код сайта».');
-}
-function loadSeriesForEdit(){
-  const n=prompt('Номер серии для правки:'); if(!n) return;
-  const s=DATA.series.find(x=>x.episode==n);
-  if(!s){ alert('Серия не найдена'); return; }
-  document.getElementById('ed-season').value=s.season;
-  document.getElementById('ed-episode').value=s.episode;
-  document.getElementById('ed-title').value=s.title;
-  document.getElementById('ed-desc').value=s.desc;
-  document.getElementById('ed-content').value=s.content;
-  document.getElementById('ed-status').value=s.status;
+  var s=load(K_SERIES,[]);
+  var e={season:+document.getElementById('edSeason').value||1, ep:+document.getElementById('edEp').value||1,
+    title:document.getElementById('edTitle').value, desc:document.getElementById('edDesc').value,
+    content:document.getElementById('edContent').value, status:document.getElementById('edStatus').value};
+  var i=s.findIndex(function(x){return x.ep===e.ep;});
+  if(i<0) s.push(e); else s[i]=e;
+  save(K_SERIES,s); renderGrid(); renderStatus(); refreshCode(); msg('Серия '+e.ep+' сохранена');
 }
 function renderUsers(){
-  const tb=document.getElementById('users-body'); tb.innerHTML='';
-  users().forEach(u=>{
-    const tr=document.createElement('tr');
-    tr.innerHTML='<td>'+esc(u.login)+'</td><td>'+esc(u.role)+'</td><td>'+((u.likes||[]).length)+'</td>';
-    tb.appendChild(tr);
+  var b=document.getElementById('usersBody'); b.innerHTML='';
+  load(K_USERS,[]).forEach(function(u){
+    var tr=document.createElement('tr');
+    var lk=u.likes?Object.keys(u.likes).length:0;
+    tr.innerHTML='<td>'+esc(u.name)+'</td><td><span class="role-badge">'+esc(u.role)+'</span></td><td>'+lk+'</td>';
+    b.appendChild(tr);
   });
 }
-function saveRoles(){
-  if(admRole!=='dev'){ alert('Доступно только роли «Разработчик»'); return; }
-  const d=document.getElementById('role-dev').value.trim(), c=document.getElementById('role-creator').value.trim();
-  if(!d||!c){ alert('Оба пароля должны быть заполнены'); return; }
-  localStorage.setItem(K_ROLES, JSON.stringify({dev:d, creator:c}));
-  alert('Пароли ролей обновлены');
-}
-function refreshCode(){
-  document.getElementById('code-view').value = '<!DOCTYPE html>\\n' + document.documentElement.outerHTML;
-}
+function loadRolesForm(){ var r=load(K_ROLES,{}); document.getElementById('roleDev').value=r.dev||''; document.getElementById('roleCreator').value=r.creator||''; }
+function saveRoles(){ if(adminRole!=='Разработчик') return msg('Только Разработчик может менять пароли'); save(K_ROLES,{dev:document.getElementById('roleDev').value.trim(), creator:document.getElementById('roleCreator').value.trim()}); msg('Пароли сохранены'); }
+
+/* CODE */
+function refreshCode(){ try{ document.getElementById('codeBox').value='<!DOCTYPE html>\n'+document.documentElement.outerHTML; }catch(e){} }
 function downloadSite(){
-  const blob=new Blob(['<!DOCTYPE html>\\n'+document.documentElement.outerHTML],{type:'text/html'});
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(blob); a.download='UGL_site.html'; a.click();
-  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  var clone=document.documentElement.cloneNode(true);
+  clone.querySelectorAll('.page').forEach(function(e){ e.classList.remove('on'); });
+  var h=clone.querySelector('#page-home'); if(h) h.classList.add('on');
+  clone.querySelectorAll('nav a').forEach(function(a){ a.classList.remove('on'); });
+  clone.querySelectorAll('input').forEach(function(e){ e.value=''; });
+  clone.querySelectorAll('textarea[id=codeBox]').forEach(function(e){ e.value=''; });
+  var c=clone.querySelector('#userChip'); if(c) c.style.display='none';
+  var rb=clone.querySelector('#regBtn'); if(rb) rb.style.display='inline-block';
+  var ab=clone.querySelector('#authBtn'); if(ab){ ab.textContent='Войти'; }
+  var html='<!DOCTYPE html>\n'+clone.outerHTML;
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));
+  a.download='UGL_site.html'; a.click(); msg('Файл скачан — залей его на хостинг');
 }
-
-renderSeries(); renderLike(); updateStatus(); nextQuote(); updateHeader();
+init();
 </script>
-
-</body></html>
+</body>
+</html>
